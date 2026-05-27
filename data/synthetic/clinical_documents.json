@@ -1,0 +1,410 @@
+[
+  {
+    "id": "doc-cbc-001",
+    "category": "clinician",
+    "subcategory": "CBC",
+    "patient_id": "PT-1001",
+    "patient_name": "James Anderson",
+    "date": "2025-03-12",
+    "ordering_physician": "Dr. Sarah Mitchell",
+    "title": "Complete Blood Count - James Anderson",
+    "content": "\nCOMPLETE BLOOD COUNT (CBC) - LABORATORY REPORT\n\nPatient: James Anderson | DOB: 1978-06-20 | MRN: MRN-1001\nDate: 2025-03-12 | Ordering Physician: Dr. Sarah Mitchell\n\nRESULTS WITH REFERENCE RANGES:\n-------------------------------------------\nWBC (White Blood Cells):     11.8 x10^9/L   [Ref: 4.5-11.0] *** HIGH ***\nRBC (Red Blood Cells):        4.6 x10^12/L   [Ref: 4.5-5.5]  NORMAL\nHemoglobin:                  13.8 g/dL       [Ref: 13.5-17.5] NORMAL\nHematocrit:                  41%             [Ref: 41-53%]    NORMAL\nMCV:                         88 fL           [Ref: 80-100]    NORMAL\nMCH:                         30 pg           [Ref: 27-33]     NORMAL\nMCHC:                        34 g/dL         [Ref: 32-36]     NORMAL\nPlatelets:                   320 x10^9/L     [Ref: 150-400]   NORMAL\nNeutrophils:                 78%             [Ref: 50-70%]    *** HIGH ***\nLymphocytes:                 16%             [Ref: 20-40%]    *** LOW ***\nMonocytes:                   5%              [Ref: 2-8%]      NORMAL\nEosinophils:                 1%              [Ref: 1-4%]      NORMAL\nBasophils:                   0%              [Ref: 0-1%]      NORMAL\n\nCLINICAL INTERPRETATION:\nElevated WBC (11.8) with neutrophilia (78%) and relative lymphopenia (16%) suggests\nan acute bacterial infection or inflammatory process. Recommend clinical correlation\nwith patient symptoms, temperature, and CRP/ESR levels.\n\nRECOMMENDATIONS:\n1. Clinical correlation with presenting symptoms\n2. Consider blood cultures if febrile\n3. CRP and ESR to assess inflammatory burden\n4. Repeat CBC in 5-7 days after treatment initiation\n5. Rule out early sepsis if patient is systemically unwell\n        "
+  },
+  {
+    "id": "doc-cbc-002",
+    "category": "clinician",
+    "subcategory": "CBC",
+    "patient_id": "PT-1002",
+    "patient_name": "Maria Santos",
+    "date": "2025-04-01",
+    "ordering_physician": "Dr. Robert Chen",
+    "title": "Complete Blood Count - Maria Santos",
+    "content": "\nCOMPLETE BLOOD COUNT (CBC) - LABORATORY REPORT\n\nPatient: Maria Santos | DOB: 1992-11-05 | MRN: MRN-1002\nDate: 2025-04-01 | Ordering Physician: Dr. Robert Chen\n\nRESULTS WITH REFERENCE RANGES:\n-------------------------------------------\nWBC:          6.2 x10^9/L    [Ref: 4.5-11.0]   NORMAL\nRBC:          3.8 x10^12/L   [Ref: 4.0-5.2]    *** LOW ***\nHemoglobin:   9.4 g/dL       [Ref: 12.0-16.0]  *** LOW ***\nHematocrit:   29%            [Ref: 36-48%]      *** LOW ***\nMCV:          72 fL          [Ref: 80-100]      *** LOW ***\nMCH:          24 pg          [Ref: 27-33]       *** LOW ***\nMCHC:         30 g/dL        [Ref: 32-36]       *** LOW ***\nRDW:          16.5%          [Ref: 11.5-14.5%]  *** HIGH ***\nPlatelets:    410 x10^9/L    [Ref: 150-400]     *** HIGH ***\nNeutrophils:  58%            [Ref: 50-70%]      NORMAL\nLymphocytes:  32%            [Ref: 20-40%]      NORMAL\n\nCLINICAL INTERPRETATION:\nMicrocytic, hypochromic anemia (low MCV 72, low MCH 24, low MCHC 30) with elevated\nRDW is consistent with iron deficiency anemia. Reactive thrombocytosis (410) commonly\nseen with iron deficiency. This is a 32-year-old female; consider menstrual blood loss\nor GI bleeding as etiology.\n\nRECOMMENDATIONS:\n1. Serum ferritin, serum iron, TIBC to confirm iron deficiency\n2. Dietary history and menstrual history\n3. Occult blood testing if GI source suspected\n4. Iron supplementation therapy\n5. Recheck CBC in 4-6 weeks after iron therapy\n        "
+  },
+  {
+    "id": "doc-lft-001",
+    "category": "clinician",
+    "subcategory": "LFT",
+    "patient_id": "PT-1003",
+    "patient_name": "David Kim",
+    "date": "2025-02-20",
+    "ordering_physician": "Dr. Lisa Park",
+    "title": "Liver Function Tests - David Kim",
+    "content": "\nLIVER FUNCTION TESTS (LFT) - LABORATORY REPORT\n\nPatient: David Kim | DOB: 1965-03-30 | MRN: MRN-1003\nDate: 2025-02-20 | Ordering Physician: Dr. Lisa Park\n\nRESULTS WITH REFERENCE RANGES:\n-------------------------------------------\nTotal Bilirubin:     2.8 mg/dL    [Ref: 0.2-1.2]    *** HIGH ***\nDirect Bilirubin:    1.9 mg/dL    [Ref: 0.0-0.3]    *** HIGH ***\nIndirect Bilirubin:  0.9 mg/dL    [Ref: 0.2-0.8]    ELEVATED\nALT (SGPT):         145 U/L       [Ref: 7-56]        *** HIGH ***\nAST (SGOT):         112 U/L       [Ref: 10-40]       *** HIGH ***\nALP:                210 U/L       [Ref: 44-147]      *** HIGH ***\nGGT:                 88 U/L       [Ref: 9-48]        *** HIGH ***\nTotal Protein:        7.2 g/dL    [Ref: 6.3-8.2]    NORMAL\nAlbumin:              3.8 g/dL    [Ref: 3.5-5.0]    NORMAL\nPT/INR:               1.2         [Ref: 0.9-1.1]    BORDERLINE\n\nCLINICAL INTERPRETATION:\nPattern suggests cholestatic hepatitis with elevated transaminases. Elevated direct\nbilirubin (conjugated) with elevated ALP/GGT suggests biliary obstruction or\ncholestasis. ALT > AST elevation (145 vs 112) favors hepatocellular damage over\nalcoholic hepatitis (where AST:ALT ratio > 2). History of alcohol use, medications,\nand viral hepatitis exposure critical.\n\nRECOMMENDATIONS:\n1. Hepatitis B and C serology\n2. Right upper quadrant ultrasound to assess for biliary obstruction\n3. ANA, anti-smooth muscle antibody to rule out autoimmune hepatitis\n4. Medication review for hepatotoxic drugs\n5. Gastroenterology consultation\n6. Repeat LFTs in 2 weeks\n    "
+  },
+  {
+    "id": "doc-kft-001",
+    "category": "clinician",
+    "subcategory": "KFT",
+    "patient_id": "PT-1004",
+    "patient_name": "Helen Torres",
+    "date": "2025-03-05",
+    "ordering_physician": "Dr. Michael Brown",
+    "title": "Kidney Function Tests - Helen Torres",
+    "content": "\nKIDNEY FUNCTION TESTS (KFT) - LABORATORY REPORT\n\nPatient: Helen Torres | DOB: 1958-09-14 | MRN: MRN-1004\nDate: 2025-03-05 | Ordering Physician: Dr. Michael Brown\n\nRESULTS WITH REFERENCE RANGES:\n-------------------------------------------\nBlood Urea Nitrogen (BUN):   38 mg/dL      [Ref: 7-25]       *** HIGH ***\nSerum Creatinine:             2.1 mg/dL     [Ref: 0.6-1.2]   *** HIGH ***\neGFR (CKD-EPI):              32 mL/min/1.73m\u00b2  [Ref: >60]    *** LOW ***\nUric Acid:                    7.8 mg/dL     [Ref: 2.6-6.0]   *** HIGH ***\nSodium (Na):                 138 mEq/L      [Ref: 136-145]   NORMAL\nPotassium (K):                5.2 mEq/L     [Ref: 3.5-5.1]  BORDERLINE HIGH\nChloride (Cl):               102 mEq/L      [Ref: 98-106]   NORMAL\nBicarbonate:                  20 mEq/L      [Ref: 22-29]    *** LOW ***\nCalcium (Ca):                  8.6 mg/dL    [Ref: 8.5-10.5] NORMAL\nPhosphorus:                    5.1 mg/dL    [Ref: 2.5-4.5]  *** HIGH ***\n\nCLINICAL INTERPRETATION:\neGFR of 32 corresponds to CKD Stage 3b (moderate to severe kidney disease). Elevated\ncreatinine, BUN, phosphorus and borderline hyperkalemia indicate impaired glomerular\nfiltration and tubular dysfunction. Mild metabolic acidosis (bicarbonate 20) is\nconsistent with CKD. Hyperuricemia may contribute to CKD progression.\n\nRECOMMENDATIONS:\n1. Nephrology consultation for CKD Stage 3b management\n2. Renal diet consultation (potassium and phosphorus restriction)\n3. Urinalysis with microscopy and urine protein:creatinine ratio\n4. Blood pressure monitoring and optimization (ACE inhibitor/ARB therapy)\n5. Avoid NSAIDs and nephrotoxic medications\n6. Monitor potassium closely; consider dietary modification\n7. Allopurinol consideration for hyperuricemia\n    "
+  },
+  {
+    "id": "doc-thyroid-001",
+    "category": "clinician",
+    "subcategory": "Thyroid",
+    "patient_id": "PT-1005",
+    "patient_name": "Susan Wright",
+    "date": "2025-01-18",
+    "ordering_physician": "Dr. Emily Davis",
+    "title": "Thyroid Function Panel - Susan Wright",
+    "content": "\nTHYROID FUNCTION PANEL - LABORATORY REPORT\n\nPatient: Susan Wright | DOB: 1980-07-22 | MRN: MRN-1005\nDate: 2025-01-18 | Ordering Physician: Dr. Emily Davis\n\nRESULTS WITH REFERENCE RANGES:\n-------------------------------------------\nTSH:                12.8 mIU/L     [Ref: 0.4-4.0]    *** HIGH ***\nFree T4 (fT4):       0.7 ng/dL     [Ref: 0.8-1.8]    *** LOW ***\nFree T3 (fT3):       2.1 pg/mL     [Ref: 2.3-4.2]    *** LOW ***\nTotal T4:            5.2 mcg/dL    [Ref: 5.0-12.0]   BORDERLINE LOW\nAnti-TPO Antibody:   842 IU/mL     [Ref: <35]         *** HIGHLY ELEVATED ***\nAnti-Thyroglobulin: 220 IU/mL      [Ref: <20]         *** HIGH ***\nThyroglobulin:       28 ng/mL      [Ref: 1.5-38.5]   NORMAL\n\nCLINICAL INTERPRETATION:\nPattern of elevated TSH with low fT4/fT3 and markedly elevated anti-TPO antibodies\n(842 IU/mL) is diagnostic of primary hypothyroidism due to Hashimoto's thyroiditis\n(autoimmune thyroiditis). The elevated anti-thyroglobulin further supports autoimmune\netiology. Patient may present with fatigue, weight gain, cold intolerance, constipation,\ndry skin, and cognitive slowing.\n\nRECOMMENDATIONS:\n1. Initiate levothyroxine therapy (start 50 mcg/day, adjust based on weight/age)\n2. Recheck TSH and fT4 in 6-8 weeks after initiating therapy\n3. Target TSH: 0.5-2.5 mIU/L for symptom relief\n4. Thyroid ultrasound to assess for nodules/goiter\n5. Screen for other autoimmune conditions (celiac, type 1 diabetes, Addison's)\n6. Bone density screening if prolonged hypothyroidism suspected\n    "
+  },
+  {
+    "id": "doc-heart-001",
+    "category": "clinician",
+    "subcategory": "Cardiac",
+    "patient_id": "PT-1006",
+    "patient_name": "Robert Johnson",
+    "date": "2025-04-10",
+    "ordering_physician": "Dr. Alan Carter",
+    "title": "Cardiac Biomarker Panel - Robert Johnson",
+    "content": "\nCARDIAC BIOMARKER PANEL - LABORATORY REPORT\n\nPatient: Robert Johnson | DOB: 1955-12-08 | MRN: MRN-1006\nDate: 2025-04-10 | Ordering Physician: Dr. Alan Carter\n\nRESULTS WITH REFERENCE RANGES:\n-------------------------------------------\nTroponin I (High Sensitivity):   0.08 ng/mL    [Ref: <0.04]  *** HIGH ***\nCK-MB:                           18 U/L         [Ref: 0-5]    *** HIGH ***\nBNP (Brain Natriuretic Peptide): 890 pg/mL      [Ref: <100]   *** HIGH ***\nCRP (hs-CRP):                    8.2 mg/L       [Ref: <3.0]   *** HIGH ***\nLDH:                             320 U/L        [Ref: 140-280] HIGH\nTotal Cholesterol:               242 mg/dL      [Ref: <200]   *** HIGH ***\nLDL Cholesterol:                 168 mg/dL      [Ref: <130]   *** HIGH ***\nHDL Cholesterol:                  38 mg/dL      [Ref: >40]    *** LOW ***\nTriglycerides:                   285 mg/dL      [Ref: <150]   *** HIGH ***\nHomocysteine:                     18 mcmol/L    [Ref: <15]    HIGH\n\nCLINICAL INTERPRETATION:\nURGENT: Elevated troponin I (0.08, >2x upper limit) with elevated CK-MB in a 69-year-old\nmale is highly suspicious for acute myocardial injury/NSTEMI. Markedly elevated BNP (890)\nsuggests significant cardiac dysfunction and heart failure. Elevated inflammatory markers\n(CRP 8.2) and dyslipidemia (high LDL, low HDL, high triglycerides) represent significant\ncardiovascular risk factors.\n\nURGENT RECOMMENDATIONS:\n1. IMMEDIATE cardiology consultation - rule out NSTEMI/ACS\n2. Serial troponin measurements every 3-6 hours\n3. 12-lead ECG immediately\n4. Echocardiogram for wall motion assessment\n5. Consider catheterization laboratory activation if clinical picture warrants\n6. Antiplatelet therapy initiation per ACS protocol\n7. Statin therapy for dyslipidemia management\n    "
+  },
+  {
+    "id": "doc-bmi-001",
+    "category": "clinician",
+    "subcategory": "BMI",
+    "patient_id": "PT-1007",
+    "patient_name": "Patricia Lee",
+    "date": "2025-03-25",
+    "ordering_physician": "Dr. Nancy Wilson",
+    "title": "Metabolic & BMI Assessment - Patricia Lee",
+    "content": "\nMETABOLIC & BMI ASSESSMENT\n\nPatient: Patricia Lee | DOB: 1975-04-17 | MRN: MRN-1007\nDate: 2025-03-25 | Physician: Dr. Nancy Wilson\n\nANTHROPOMETRIC MEASUREMENTS:\n-------------------------------------------\nHeight:              5'4\" (162.6 cm)\nWeight:              198 lbs (89.8 kg)\nBMI:                 34.0 kg/m\u00b2   [Classification: OBESE Class I]\nWaist Circumference: 38 inches    [Ref: <35 inches for women]  *** HIGH ***\nHip Circumference:   44 inches\nWaist-to-Hip Ratio:  0.86         [Risk: >0.85 for women]      *** HIGH ***\nBody Fat %:          41.2%        [Ref: 25-31% for age/sex]    *** HIGH ***\n\nMETABOLIC PANEL:\n-------------------------------------------\nFasting Glucose:     118 mg/dL    [Ref: 70-99]     *** ELEVATED - PREDIABETES ***\nHbA1c:               6.1%         [Ref: <5.7%]     *** ELEVATED - PREDIABETES ***\nFasting Insulin:     22 mIU/L     [Ref: 2-19]      *** HIGH - INSULIN RESISTANCE ***\nHOMA-IR:             6.4          [Ref: <2.0]       *** HIGH ***\nTriglycerides:       198 mg/dL    [Ref: <150]       HIGH\nHDL:                  42 mg/dL    [Ref: >50 women]  LOW\nBlood Pressure:      138/88 mmHg  [Ref: <130/80]   *** STAGE 1 HYPERTENSION ***\n\nCLINICAL INTERPRETATION:\nPatient meets 4 of 5 criteria for Metabolic Syndrome (abdominal obesity, prediabetes,\nhypertriglyceridemia, low HDL, hypertension). High HOMA-IR indicates significant insulin\nresistance. Weight loss of 5-10% of body weight can substantially reduce metabolic risk.\n\nRECOMMENDATIONS:\n1. Intensive lifestyle intervention (diet + exercise program)\n2. Metformin consideration for diabetes prevention\n3. Antihypertensive therapy evaluation\n4. Nutritionist/dietitian referral\n5. Set weight loss goal: 10 lbs over 3 months initially\n6. Repeat metabolic panel in 3 months\n    "
+  },
+  {
+    "id": "doc-cbc-003",
+    "category": "clinician",
+    "subcategory": "CBC",
+    "patient_id": "PT-1008",
+    "patient_name": "Thomas Garcia",
+    "date": "2025-04-15",
+    "ordering_physician": "Dr. Sarah Mitchell",
+    "title": "Complete Blood Count - Thomas Garcia (Normal)",
+    "content": "\nCOMPLETE BLOOD COUNT (CBC) - LABORATORY REPORT\n\nPatient: Thomas Garcia | DOB: 1990-02-28 | MRN: MRN-1008\nDate: 2025-04-15 | Ordering Physician: Dr. Sarah Mitchell\n\nRESULTS WITH REFERENCE RANGES:\n-------------------------------------------\nWBC:          7.8 x10^9/L    [Ref: 4.5-11.0]   NORMAL\nRBC:          5.2 x10^12/L   [Ref: 4.5-5.5]    NORMAL\nHemoglobin:  15.6 g/dL       [Ref: 13.5-17.5]  NORMAL\nHematocrit:  46%             [Ref: 41-53%]      NORMAL\nMCV:          90 fL           [Ref: 80-100]      NORMAL\nMCH:          30 pg           [Ref: 27-33]       NORMAL\nMCHC:         34 g/dL         [Ref: 32-36]       NORMAL\nPlatelets:   275 x10^9/L     [Ref: 150-400]     NORMAL\nNeutrophils:  60%             [Ref: 50-70%]      NORMAL\nLymphocytes:  30%             [Ref: 20-40%]      NORMAL\n\nCLINICAL INTERPRETATION:\nAll CBC parameters within normal reference ranges. No evidence of anemia, infection,\nor hematologic abnormality. Routine annual wellness panel results are reassuring.\n\nRECOMMENDATIONS:\n1. No immediate action required\n2. Continue routine health maintenance\n3. Repeat CBC annually\n    "
+  },
+  {
+    "id": "doc-lipid-001",
+    "category": "clinician",
+    "subcategory": "Lipid Panel",
+    "patient_id": "PT-1009",
+    "patient_name": "Barbara White",
+    "date": "2025-02-08",
+    "ordering_physician": "Dr. Alan Carter",
+    "title": "Fasting Lipid Panel - Barbara White",
+    "content": "\nFASTING LIPID PANEL - LABORATORY REPORT\n\nPatient: Barbara White | DOB: 1962-08-31 | MRN: MRN-1009\nDate: 2025-02-08 | Ordering Physician: Dr. Alan Carter (Cardiology)\n\nRESULTS WITH REFERENCE RANGES:\n-------------------------------------------\nTotal Cholesterol:   258 mg/dL    [Ref: <200]          *** HIGH ***\nLDL Cholesterol:     182 mg/dL    [Ref: <100 high risk] *** VERY HIGH ***\nHDL Cholesterol:      44 mg/dL    [Ref: >50 women]      LOW\nNon-HDL Cholesterol: 214 mg/dL    [Ref: <130]           *** HIGH ***\nTriglycerides:       162 mg/dL    [Ref: <150]           BORDERLINE HIGH\nTotal/HDL Ratio:      5.9         [Ref: <5.0]           *** HIGH ***\nLDL/HDL Ratio:        4.1         [Ref: <3.5]           HIGH\nApoB:                125 mg/dL    [Ref: <80 for high risk] HIGH\nLp(a):                62 mg/dL    [Ref: <30]            *** HIGH ***\n\nCLINICAL INTERPRETATION:\nSignificantly elevated LDL and Lp(a) with low HDL represents high atherosclerotic\ncardiovascular disease (ASCVD) risk. Patient has a history of type 2 diabetes, making\nher a high-risk individual with LDL target <70 mg/dL. Elevated Lp(a) is an independent\nrisk factor not adequately treated by statins alone.\n\nRECOMMENDATIONS:\n1. Initiate high-intensity statin (atorvastatin 40-80mg or rosuvastatin 20-40mg)\n2. Consider ezetimibe add-on for additional LDL lowering\n3. PCSK9 inhibitor evaluation given elevated Lp(a) and high CV risk\n4. Dietary counseling (Mediterranean diet)\n5. Repeat lipid panel in 6 weeks after statin initiation\n6. 10-year ASCVD risk score calculation\n    "
+  },
+  {
+    "id": "doc-diabetes-001",
+    "category": "clinician",
+    "subcategory": "Diabetes",
+    "patient_id": "PT-1010",
+    "patient_name": "George Martinez",
+    "date": "2025-04-22",
+    "ordering_physician": "Dr. Emily Davis",
+    "title": "Diabetes Management Panel - George Martinez",
+    "content": "\nDIABETES MANAGEMENT PANEL - LABORATORY REPORT\n\nPatient: George Martinez | DOB: 1960-11-15 | MRN: MRN-1010\nDate: 2025-04-22 | Ordering Physician: Dr. Emily Davis (Endocrinology)\n\nRESULTS WITH REFERENCE RANGES:\n-------------------------------------------\nHbA1c:                9.2%         [Ref: <7.0% for DM]     *** HIGH - POOR CONTROL ***\nFasting Glucose:      218 mg/dL    [Ref: 80-130 for DM]    *** HIGH ***\nPost-Meal Glucose:    312 mg/dL    [Ref: <180 for DM]      *** HIGH ***\nC-Peptide:            0.8 ng/mL    [Ref: 0.8-3.1]          LOW NORMAL\nFasting Insulin:       6 mIU/L     [Ref: 2-19]             NORMAL\nMicroalbumin/Cr:       48 mg/g     [Ref: <30]              ELEVATED - EARLY NEPHROPATHY\nCreatinine:            1.0 mg/dL   [Ref: 0.7-1.3]          NORMAL\neGFR:                 82 mL/min    [Ref: >60]              NORMAL\nRetinopathy Screen:   Mild NPDR (per ophthalmology notes)\n\nCLINICAL INTERPRETATION:\nHbA1c of 9.2% indicates poor glycemic control over the past 3 months. Patient is a\ntype 2 diabetic on current regimen of metformin 1000mg BID and sitagliptin 100mg.\nMicroalbuminuria suggests early diabetic nephropathy requiring intervention. Evidence\nof early retinopathy. Risk of progression to overt complications is significant without\nimproved glycemic control.\n\nRECOMMENDATIONS:\n1. Intensify glycemic therapy - add GLP-1 RA (semaglutide) for CV benefit\n2. Consider SGLT-2 inhibitor for renoprotective effect (empagliflozin)\n3. ACE inhibitor for microalbuminuria (lisinopril 10mg)\n4. Annual ophthalmology follow-up for retinopathy\n5. Foot examination at every visit\n6. Nutritionist referral + diabetes education program\n7. Recheck HbA1c in 3 months\n    "
+  },
+  {
+    "id": "doc-patient-001",
+    "category": "patient_record",
+    "subcategory": "Asthma",
+    "patient_id": "PT-2001",
+    "patient_name": "Emily Chen",
+    "date": "2025-03-18",
+    "title": "Asthma Management Record - Emily Chen",
+    "content": "\nASTHMA MANAGEMENT RECORD\n\nPatient: Emily Chen | DOB: 2005-08-10 | MRN: MRN-2001\nAge: 19 years | Primary Care: Dr. Karen Lee\n\nDIAGNOSIS: Moderate Persistent Asthma (ICD-10: J45.40)\nDiagnosed: 2015 (Age 10)\n\nCURRENT MEDICATIONS:\n1. Fluticasone/Salmeterol (Advair) 250/50 mcg - 1 puff BID (controller)\n2. Albuterol (ProAir) 90 mcg - 2 puffs PRN rescue (max 4x/day)\n3. Montelukast 10 mg - once daily at bedtime\nALLERGIES: Aspirin (mild bronchospasm), Pet dander (triggers)\n\nPEAK FLOW MONITORING:\nPersonal Best: 420 L/min\nCurrent: 310 L/min (74% of personal best - YELLOW ZONE)\nCurrent trend: Declining over past 2 weeks\n\nSYMPTOM LOG:\n- Nighttime symptoms: 3x/week (exceeds moderate persistent threshold)\n- Rescue inhaler use: 6x this week (increased from baseline of 2x/week)\n- Activity limitation: Cannot complete gym class without dyspnea\n- Recent triggers: Pollen season, cold air, exercise\n\nRECENT VISIT NOTES:\nPatient presents with worsening asthma control. Physical exam reveals bilateral\nexpiratory wheezing. O2 sat 96% on room air. No accessory muscle use. Mild\nintercostal retractions noted.\n\nSPIROMETRY (2025-03-18):\nFEV1: 1.85 L (68% predicted) *** LOW ***\nFVC: 2.62 L (88% predicted) NORMAL\nFEV1/FVC: 0.71 *** BELOW 0.75 - OBSTRUCTIVE PATTERN ***\nPost-bronchodilator FEV1: 2.18 L (12% improvement - significant)\n\nMANAGEMENT PLAN:\n1. Step up therapy: Add medium-dose ICS (increase Advair to 500/50)\n2. Short course oral prednisolone 40mg x 5 days\n3. Allergen avoidance counseling (especially pet dander and pollen)\n4. Asthma action plan updated\n5. Follow-up in 4 weeks or sooner if not improving\n6. Referral to pulmonology if inadequate response to step-up therapy\n    "
+  },
+  {
+    "id": "doc-patient-002",
+    "category": "patient_record",
+    "subcategory": "Discharge Summary",
+    "patient_id": "PT-2002",
+    "patient_name": "Frank Thompson",
+    "date": "2025-04-05",
+    "title": "Hospital Discharge Summary - Frank Thompson",
+    "content": "\nHOSPITAL DISCHARGE SUMMARY\n\nPatient: Frank Thompson | DOB: 1948-02-14 | MRN: MRN-2002\nAdmission Date: 2025-03-29 | Discharge Date: 2025-04-05\nAttending Physician: Dr. James Wilson (Cardiology)\nDischarge Disposition: Home with Home Health Services\n\nADMITTING DIAGNOSIS: Acute Decompensated Heart Failure (ADHF)\nDISCHARGE DIAGNOSES:\n1. Acute Decompensated Heart Failure (HFrEF, EF 30%)\n2. Type 2 Diabetes Mellitus - uncontrolled\n3. Hypertension\n4. Chronic Kidney Disease Stage 3a\n5. Atrial Fibrillation - chronic, rate-controlled\n\nHOSPITAL COURSE:\nPatient presented with 3-day history of progressive dyspnea, bilateral leg edema,\nand 8 lb weight gain. BNP on admission: 2,840 pg/mL. Chest X-ray showed bilateral\npulmonary vascular congestion and cardiomegaly. Echocardiogram confirmed EF 30%\n(down from 45% one year ago).\n\nTREATMENT PROVIDED:\n- IV Furosemide 40mg BID with net fluid removal of 6.2 kg\n- Uptitration of carvedilol from 6.25mg to 12.5mg BID\n- Sacubitril/Valsartan (Entresto) initiated 24/26mg BID\n- Spironolactone 25mg daily added\n- SGLT-2 inhibitor (Dapagliflozin 10mg) initiated for HF benefit\n- Anticoagulation with apixaban continued for AF\n\nDISCHARGE MEDICATIONS:\n1. Furosemide 40mg oral daily\n2. Carvedilol 12.5mg BID\n3. Sacubitril/Valsartan (Entresto) 24/26mg BID\n4. Spironolactone 25mg daily\n5. Dapagliflozin 10mg daily\n6. Apixaban 5mg BID\n7. Atorvastatin 40mg nightly\n8. Metformin 1000mg BID (HOLD if contrast study needed)\n\nDISCHARGE BNP: 620 pg/mL (78% reduction from admission)\nDISCHARGE WEIGHT: 82.4 kg (goal weight established)\n\nFOLLOW-UP PLAN:\n1. Cardiology clinic in 1 week (Dr. Wilson)\n2. Heart failure disease management program enrollment\n3. Daily weight monitoring - call if >2 lb gain in 24 hrs or >5 lb in week\n4. Home health nurse visits x 3/week for first 2 weeks\n5. BMP and BNP in 2 weeks\n6. Primary care in 2 weeks for diabetes management\n    "
+  },
+  {
+    "id": "doc-allergy-food-001",
+    "category": "allergy",
+    "subcategory": "Food-Peanut",
+    "patient_id": "PT-3001",
+    "patient_name": "Olivia Brown",
+    "date": "2025-01-10",
+    "title": "Peanut Allergy Assessment - Olivia Brown",
+    "content": "\nFOOD ALLERGY ASSESSMENT - PEANUT\n\nPatient: Olivia Brown | DOB: 2010-05-22 | MRN: MRN-3001\nAge: 14 years | Allergist: Dr. Jennifer Ross\n\nALLERGEN: Peanut (Arachis hypogaea)\nALLERGY SEVERITY: SEVERE (Grade 4/5)\nIgE-Mediated: YES\n\nSPECIFIC IgE RESULTS:\nPeanut specific IgE:    68.5 kU/L    [Class 5 - Very High]\nAra h 1 (storage):      45.2 kU/L    *** PRIMARY SENSITIZATION ***\nAra h 2 (storage):      52.8 kU/L    *** PRIMARY SENSITIZATION - HIGH RISK ***\nAra h 3 (storage):      28.4 kU/L    HIGH\nAra h 8 (PR-10):         4.2 kU/L    Moderate\nTree nut panel: Walnut 12.4, Cashew 8.6, Almond 3.2 (co-sensitization noted)\n\nCLINICAL HISTORY OF REACTIONS:\nPrevious reactions include:\n1. Age 8: Accidental ingestion - hives, vomiting, throat tightening (anaphylaxis) - ER visit\n2. Age 11: Trace exposure via shared utensil - urticaria and mild lip angioedema\n3. Age 13: Kissing contact - perioral urticaria\n\nCROSS-REACTIVITIES:\n- Tree nuts (walnut, cashew, almond): HIGH cross-reactivity risk\n- Lupine seeds: Moderate cross-reactivity\n- Other legumes (soy, lentils, peas): Low but present risk\n- Note: Ara h 2 positivity predictive of systemic reactions on exposure\n\nCONTRAINDICATIONS:\n- All peanut-containing products (oils, butters, flours, sauces)\n- Products manufactured in facilities sharing equipment with peanuts\n- Ethnic cuisines with high peanut use (Thai, Indonesian, West African, Mexican mole)\n\nEMERGENCY PROTOCOL - ANAPHYLAXIS PLAN:\nMILD REACTION (hives, itching only): Cetirizine 10mg oral\nMODERATE REACTION (vomiting, widespread hives): Epinephrine 0.3mg IM immediately\nSEVERE REACTION (any throat tightening, difficulty breathing): EPINEPHRINE AUTOINJECTOR (0.3mg IM thigh) IMMEDIATELY, call 911\n- Patient carries 2x EpiPen 0.3mg at all times\n- Medical alert bracelet: Peanut anaphylaxis\n- School nurse informed; anaphylaxis action plan on file\n\nCURRENT MANAGEMENT:\n1. Strict peanut avoidance\n2. EpiPen 0.3mg x2 prescribed (1 at home, 1 in school bag)\n3. Cetirizine 10mg PRN for mild reactions\n4. Annual review with allergist\n5. Discussion of peanut oral immunotherapy (OIT) for desensitization\n    "
+  },
+  {
+    "id": "doc-allergy-food-002",
+    "category": "allergy",
+    "subcategory": "Food-Wheat",
+    "patient_id": "PT-3002",
+    "patient_name": "Nathan Collins",
+    "date": "2025-02-14",
+    "title": "Wheat/Gluten Allergy Assessment - Nathan Collins",
+    "content": "\nFOOD ALLERGY ASSESSMENT - WHEAT\n\nPatient: Nathan Collins | DOB: 1988-09-03 | MRN: MRN-3002\nAllergist: Dr. Jennifer Ross\n\nALLERGEN: Wheat (Triticum aestivum)\nALLERGY SEVERITY: MODERATE (Grade 3/5)\nIgE-Mediated: YES (confirmed by skin prick test and serology)\n\nSPECIFIC IgE RESULTS:\nWheat specific IgE:     22.4 kU/L    [Class 4 - High]\nOmega-5 gliadin (WDEIA): 18.6 kU/L  *** WHEAT-DEPENDENT EXERCISE-INDUCED ANAPHYLAXIS ***\nAlpha/beta gliadin:      15.2 kU/L\nTri a 14 (LTP):           8.4 kU/L\nNote: Anti-tissue transglutaminase IgA: NEGATIVE (celiac disease ruled out)\n\nCLINICAL PRESENTATION:\nPatient experiences urticaria and GI symptoms (cramping, diarrhea) within 2 hours of\nwheat ingestion. Has had 2 episodes of anaphylaxis following wheat ingestion combined\nwith exercise (wheat-dependent exercise-induced anaphylaxis - WDEIA).\n\nCONTRAINDICATED FOODS:\n- Bread, pasta, cereals, crackers, cookies, cakes\n- Beer, ale (barley wheat cross-reaction)\n- Soy sauce (often contains wheat)\n- Seitan (pure wheat gluten)\n- Many processed foods (check labels for wheat, modified food starch)\n\nSAFE ALTERNATIVES:\n- Rice, quinoa, corn, potato, tapioca, buckwheat, oats (if certified gluten-free)\n- Gluten-free certified products\n\nEMERGENCY PROTOCOL:\nAvoid exercise 2-4 hours after any wheat exposure\nEpiPen 0.3mg x2 prescribed\nAntihistamine (loratadine 10mg) for mild reactions\n    "
+  },
+  {
+    "id": "doc-allergy-food-003",
+    "category": "allergy",
+    "subcategory": "Food-Fish",
+    "patient_id": "PT-3003",
+    "patient_name": "Grace Kim",
+    "date": "2025-03-22",
+    "title": "Fish Allergy Assessment - Grace Kim",
+    "content": "\nFOOD ALLERGY ASSESSMENT - FISH\n\nPatient: Grace Kim | DOB: 1995-01-17 | MRN: MRN-3003\nAllergist: Dr. Jennifer Ross\n\nALLERGEN: Finned Fish (multiple species)\nSEVERITY: MODERATE-SEVERE (Grade 3-4)\n\nSPECIFIC IgE RESULTS:\nCodfish (Gad c 1 - parvalbumin): 38.2 kU/L  *** HIGH ***\nSalmon:  22.4 kU/L\nTuna:    18.6 kU/L\nHalibut: 15.2 kU/L\nShrimp:   4.2 kU/L (shellfish - note possible cross-reactivity)\n\nREACTIONS DOCUMENTED:\n- Urticaria within 30 min of ingestion\n- Angioedema (lip and tongue swelling)\n- Vomiting and abdominal cramping\n- One episode: Laryngospasm (stridor) requiring epinephrine in ER\n\nCROSS-REACTIVITIES:\n- Cross-reactivity between finned fish species is HIGH (parvalbumin is pan-allergen)\n- If allergic to one fish, avoid ALL finned fish\n- Shellfish: separate allergen (tropomyosin) but co-sensitization common\n- Fishy odors during cooking may trigger mild reactions (airborne parvalbumin)\n\nCONTRAINDICATIONS:\n- All finned fish (cod, salmon, tuna, tilapia, catfish, bass, etc.)\n- Fish sauce, Worcester sauce, Caesar dressing, bouillabaisse\n- Surimi (imitation crab), anchovy paste\n- Supplements containing fish oil/Omega-3 from fish (use algae-based alternatives)\n\nEMERGENCY PROTOCOL:\nEpiPen 0.3mg x2 prescribed\nAvoid fish-cooking environments if possible\nInform restaurants of severe fish allergy\n    "
+  },
+  {
+    "id": "doc-allergy-food-004",
+    "category": "allergy",
+    "subcategory": "Food-Soy",
+    "patient_id": "PT-3004",
+    "patient_name": "Lisa Park",
+    "date": "2025-04-08",
+    "title": "Soy Allergy Assessment - Lisa Park",
+    "content": "\nFOOD ALLERGY ASSESSMENT - SOY\n\nPatient: Lisa Park | DOB: 2002-06-14 | MRN: MRN-3004\nAllergist: Dr. David Nakamura\n\nALLERGEN: Soy (Glycine max)\nSEVERITY: MILD-MODERATE (Grade 2/5)\n\nSPECIFIC IgE: 12.8 kU/L (Class 3)\nGly m 4 (PR-10): 10.2 kU/L (birch pollen cross-reactive - oral allergy syndrome component)\nGly m 5 (storage protein): 6.4 kU/L\n\nREACTIONS: Oral tingling, mild urticaria, occasional GI cramping within 1 hour\n\nCONTRAINDICATED: Soy milk, tofu, edamame, tempeh, miso, soy sauce, soy protein isolate\nSAFER OPTIONS: Highly refined soy oil (often tolerated), soy lecithin (usually tolerated)\nALTERNATIVES: Oat milk, almond milk (if no tree nut allergy), coconut milk, rice milk\n\nNOTE: Soy allergy in older children/adults is often outgrown; consider supervised challenge annually.\n    "
+  },
+  {
+    "id": "doc-allergy-food-005",
+    "category": "allergy",
+    "subcategory": "Food-Milk",
+    "patient_id": "PT-3005",
+    "patient_name": "Tom Brady Jr.",
+    "date": "2025-02-28",
+    "title": "Cow's Milk Allergy Assessment",
+    "content": "\nFOOD ALLERGY ASSESSMENT - COW'S MILK\n\nPatient: Tom Brady Jr. | DOB: 2019-08-22 | MRN: MRN-3005\nAge: 5 years | Allergist: Dr. Jennifer Ross\n\nALLERGEN: Cow's Milk Proteins\nSEVERITY: MODERATE (Grade 3/5) IgE-mediated\n\nSPECIFIC IgE:\nMilk total: 24.6 kU/L (Class 4)\nAlpha-lactalbumin: 18.4 kU/L\nBeta-lactoglobulin: 22.1 kU/L\nCasein: 16.8 kU/L *** High casein = less likely to tolerate baked milk ***\n\nREACTIONS: Urticaria, vomiting within 20 minutes. One anaphylactic episode at age 3.\n\nCROSS-REACTIVITIES:\n- Goat milk: ~90% cross-reactivity (do NOT substitute)\n- Sheep milk: ~90% cross-reactivity\n- Beef: ~10% cross-reactivity (usually tolerated)\n- Soy: separate allergen but often co-existent in infants\n\nCONTRAINDICATED: All cow's milk products, cheese, yogurt, butter, cream, casein, whey,\nmilk powder, lactalbumin, lactoglobulin, milk solids in processed foods\n\nSAFE ALTERNATIVES: Oat milk, rice milk, coconut milk, specialized hypoallergenic formula\n\nEMERGENCY PROTOCOL: EpiPen Jr 0.15mg prescribed. Both parents and daycare trained.\n    "
+  },
+  {
+    "id": "doc-allergy-food-006",
+    "category": "allergy",
+    "subcategory": "Food-Gluten",
+    "patient_id": "PT-3006",
+    "patient_name": "Anna Williams",
+    "date": "2025-01-30",
+    "title": "Gluten Intolerance / Non-Celiac Gluten Sensitivity",
+    "content": "\nGLUTEN SENSITIVITY ASSESSMENT\n\nPatient: Anna Williams | DOB: 1985-12-11 | MRN: MRN-3006\nGastroenterologist: Dr. Paul Stevens\n\nDIAGNOSIS: Non-Celiac Gluten Sensitivity (NCGS)\nNote: Celiac disease excluded (anti-tTG IgA negative, duodenal biopsy: normal villi)\nNote: Wheat IgE: 1.2 kU/L (Class 1 - not IgE-mediated wheat allergy)\n\nSYMPTOMS TRIGGERED BY GLUTEN:\n- Bloating, abdominal pain, diarrhea within 1-3 hours\n- Brain fog and fatigue persisting for 24-48 hours\n- Headaches and joint pain\n- Symptoms resolve completely on strict gluten-free diet\n\nDIETARY GUIDANCE:\nStrictly avoid: Wheat, barley, rye, spelt, kamut, farro, triticale\nHidden sources: Malt, brewer's yeast, some oats (cross-contaminated)\nSafe grains: Rice, corn, quinoa, buckwheat, certified GF oats, teff, millet, amaranth\n\nNOTE: This is not an IgE-mediated allergy - NO epinephrine required.\nManagement is strict dietary avoidance only.\nAnnual reassessment recommended as NCGS may be transient.\n    "
+  },
+  {
+    "id": "doc-allergy-med-001",
+    "category": "allergy",
+    "subcategory": "Medication-Ibuprofen",
+    "patient_id": "PT-4001",
+    "patient_name": "Carlos Mendez",
+    "date": "2025-03-15",
+    "title": "NSAID/Ibuprofen Allergy - Carlos Mendez",
+    "content": "\nMEDICATION ALLERGY ASSESSMENT - NSAID/IBUPROFEN\n\nPatient: Carlos Mendez | DOB: 1972-04-25 | MRN: MRN-4001\nAllergist: Dr. Margaret Stone\n\nALLERGEN: Ibuprofen (Advil, Motrin, Nurofen) - NSAID class\nSEVERITY: MODERATE-SEVERE (Grade 3-4)\nMECHANISM: Non-IgE mediated (COX-1 inhibition causing NSAID hypersensitivity)\nCROSS-REACTIVE CLASS: NSAIDs (aspirin-exacerbated disease)\n\nDOCUMENTED REACTIONS:\n1. Naproxen 550mg (2018): Generalized urticaria, facial angioedema within 2 hours\n2. Ibuprofen 400mg (2020): Urticaria, bronchospasm, hypotension requiring ER treatment\n3. Aspirin 81mg (2022): Nasal polyp exacerbation, bronchospasm, rhinorrhea\n\nDIAGNOSIS: Aspirin-Exacerbated Respiratory Disease (AERD) / Samter's Triad\nAssociated findings: Chronic sinusitis, nasal polyps, moderate asthma\n\nCONTRAINDICATED MEDICATIONS (ALL NSAIDs):\n- Ibuprofen (Advil, Motrin)\n- Aspirin (all doses including cardiac aspirin)\n- Naproxen (Aleve, Naprosyn)\n- Diclofenac (Voltaren)\n- Indomethacin\n- Ketorolac (Toradol)\n- Celecoxib (use with extreme caution - can cross-react in AERD)\n- Meloxicam (use with caution)\n\nSAFE ALTERNATIVES FOR PAIN:\n- Acetaminophen/Paracetamol (Tylenol): SAFE - does not inhibit COX-1\n- Tramadol: SAFE (not an NSAID)\n- Opioids: Appropriate use for severe pain\n- Topical diclofenac: Use with extreme caution, usually avoided\n\nEMERGENCY PROTOCOL:\nEpiPen 0.3mg x2 for anaphylactic reactions\nMedical alert bracelet: NSAID/ASPIRIN ALLERGY - NO NSAIDs\nInform ALL prescribers and pharmacists of this allergy\n\nPRESCRIBER NOTE: NEVER prescribe any NSAID to this patient.\nCheck ALL medications for hidden NSAID content (some cold medicines, topical preparations).\n    "
+  },
+  {
+    "id": "doc-allergy-med-002",
+    "category": "allergy",
+    "subcategory": "Medication-Paracetamol",
+    "patient_id": "PT-4002",
+    "patient_name": "Diana Foster",
+    "date": "2025-02-05",
+    "title": "Acetaminophen/Paracetamol Allergy - Diana Foster",
+    "content": "\nMEDICATION ALLERGY ASSESSMENT - ACETAMINOPHEN/PARACETAMOL\n\nPatient: Diana Foster | DOB: 1978-10-30 | MRN: MRN-4002\nAllergist: Dr. Margaret Stone\n\nALLERGEN: Acetaminophen (Tylenol, Paracetamol, APAP)\nSEVERITY: MODERATE (Grade 3)\nMECHANISM: Non-IgE mediated (likely reactive metabolite-mediated)\n\nDOCUMENTED REACTIONS:\n1. Acetaminophen 500mg (2019): Urticaria, pruritus within 1 hour\n2. Acetaminophen 1000mg (2021): Widespread urticaria, lip angioedema, mild dyspnea\n3. Cold medication containing APAP (2023): Urticaria, facial flushing\n\nIMPORTANT CLINICAL NOTE:\nTrue acetaminophen allergy is rare. Unlike NSAIDs, acetaminophen does not significantly\ninhibit COX-1 at therapeutic doses. Cross-reactivity with NSAIDs is NOT expected.\nThis patient's allergy appears specific to acetaminophen/APAP.\n\nHIDDEN SOURCES OF ACETAMINOPHEN/APAP:\n- Most OTC cold/flu medications (NyQuil, DayQuil, TheraFlu)\n- Combination opioid preparations (Percocet, Vicodin contain APAP)\n- PM sleep aids (Tylenol PM)\n- Many prescription pain combinations\n\nSAFE ALTERNATIVES:\n- Ibuprofen/NSAIDs: SAFE for this patient (no NSAID allergy documented)\n- Naproxen: SAFE\n- Tramadol: SAFE (does not contain APAP unless specified as combination)\n- Pure opioids without APAP component: SAFE\n\nPRESCRIBER NOTE: Verify ALL combination medications do not contain acetaminophen.\nCheck ingredients of all OTC recommendations.\n    "
+  },
+  {
+    "id": "doc-allergy-med-003",
+    "category": "allergy",
+    "subcategory": "Medication-Sulfa",
+    "patient_id": "PT-4003",
+    "patient_name": "Kevin O'Brien",
+    "date": "2025-04-12",
+    "title": "Sulfonamide/Sulfa Drug Allergy - Kevin O'Brien",
+    "content": "\nMEDICATION ALLERGY ASSESSMENT - SULFONAMIDE ANTIBIOTICS\n\nPatient: Kevin O'Brien | DOB: 1969-07-18 | MRN: MRN-4003\nAllergist: Dr. Robert Hayes\n\nALLERGEN: Sulfonamide antibiotics (Sulfa drugs)\nSEVERITY: SEVERE (Grade 4) - Prior Stevens-Johnson Syndrome\nMECHANISM: T-cell mediated delayed hypersensitivity + IgE component\n\nDOCUMENTED REACTIONS:\n1. Trimethoprim-Sulfamethoxazole (Bactrim DS) 2016:\n   - Day 7 of therapy: Widespread erythematous rash, mucous membrane involvement\n   - Diagnosis: Stevens-Johnson Syndrome (SJS) - hospitalized 12 days\n   - Treatment: IV methylprednisolone, wound care, ophthalmic consultation\n   - Outcome: Full recovery, no permanent sequelae\n\nCRITICALLY CONTRAINDICATED MEDICATIONS:\n- Trimethoprim-Sulfamethoxazole (TMP-SMX, Bactrim, Septra)\n- Sulfadiazine\n- Sulfasalazine\n- Dapsone (contains sulfonamide moiety)\n\nPOSSIBLE CROSS-REACTIVITY (Use with Extreme Caution):\nThe \"sulfa allergy cross-reactivity\" is a complex topic:\n- Non-antibiotic sulfonamides: Furosemide, hydrochlorothiazide, celecoxib,\n  acetazolamide - cross-reactivity is RARE but documented; use with caution\n- The arylamine N4 position (present in sulfonamide antibiotics) is responsible for\n  most severe reactions; non-antibiotic sulfonamides lack this group\n- Clinical judgment required; if must use, premedication protocol and close monitoring\n\nSAFE ANTIBIOTIC ALTERNATIVES FOR UTI/PCP:\n- Nitrofurantoin (UTI)\n- Ciprofloxacin/fluoroquinolones\n- Cephalosporins (no cross-reactivity)\n- Penicillins (if not allergic)\n- For PCP prophylaxis: Atovaquone or Dapsone (NOTE: dapsone is sulfonamide - avoid)\n  \u2192 Use Atovaquone for PCP prophylaxis in this patient\n\nMEDICAL ALERT: SJS HISTORY - SULFA ALLERGY. ALL prescribers must be aware.\nThis is a LIFE-THREATENING documented drug reaction.\n    "
+  },
+  {
+    "id": "doc-allergy-env-001",
+    "category": "allergy",
+    "subcategory": "Environment-DustMite",
+    "patient_id": "PT-5001",
+    "patient_name": "Ashley Turner",
+    "date": "2025-01-22",
+    "title": "House Dust Mite Allergy - Ashley Turner",
+    "content": "\nENVIRONMENTAL ALLERGY ASSESSMENT - HOUSE DUST MITE\n\nPatient: Ashley Turner | DOB: 1990-03-08 | MRN: MRN-5001\nAllergist: Dr. Karen Webb\n\nALLERGEN: House Dust Mite (Dermatophagoides pteronyssinus & farinae)\nSEVERITY: MODERATE-SEVERE (Grade 3-4)\n\nSPT (Skin Prick Test): D. pteronyssinus: 8mm wheal (strongly positive)\nSpecific IgE: Der p 1: 42.6 kU/L; Der p 2: 28.4 kU/L; Der f 1: 38.2 kU/L\n\nSYMPTOMS (perennial, worse in bedroom/morning):\n- Persistent allergic rhinitis (sneezing, nasal congestion, postnasal drip)\n- Allergic conjunctivitis (itchy, red eyes)\n- Asthma exacerbations triggered by dust mite exposure\n- Atopic dermatitis flares\n\nAVOIDANCE MEASURES:\n1. Allergen-proof mattress and pillow covers (zippered, impermeable)\n2. Wash bedding weekly in hot water (60\u00b0C/140\u00b0F minimum)\n3. Remove carpet in bedroom; use hard flooring if possible\n4. HEPA air purifier in bedroom\n5. Reduce indoor humidity to <50% (dust mites thrive in high humidity)\n6. Regular damp dusting (dry dusting disperses allergens)\n\nTREATMENT:\n1. Daily intranasal corticosteroid (mometasone 2 sprays each nostril)\n2. Antihistamine (cetirizine 10mg daily)\n3. Allergen immunotherapy (SCIT) - on monthly maintenance dose\n4. Asthma preventer inhaler (budesonide/formoterol 160/4.5) BID\n    "
+  },
+  {
+    "id": "doc-allergy-env-002",
+    "category": "allergy",
+    "subcategory": "Environment-Pollen",
+    "patient_id": "PT-5002",
+    "patient_name": "Brian Scott",
+    "date": "2025-03-01",
+    "title": "Pollen (Seasonal) Allergy - Brian Scott",
+    "content": "\nENVIRONMENTAL ALLERGY ASSESSMENT - POLLEN (SEASONAL)\n\nPatient: Brian Scott | DOB: 1983-11-29 | MRN: MRN-5002\nAllergist: Dr. Karen Webb\n\nALLERGEN: Multiple pollen species (seasonal allergic rhinoconjunctivitis)\nSEVERITY: MODERATE (Grade 3)\n\nSPT RESULTS:\nTree Pollen:\n- Birch: 12mm *** PRIMARY SENSITIZER ***\n- Oak: 8mm - HIGH\n- Cedar/Juniper: 6mm - MODERATE\nGrass Pollen:\n- Timothy grass: 10mm *** HIGH ***\n- Bermuda grass: 8mm - HIGH\nWeed Pollen:\n- Ragweed (Ambrosia): 14mm *** PRIMARY SENSITIZER ***\n- Mugwort: 6mm - MODERATE\n\nSpecific IgE: Birch: 52.4 kU/L; Ragweed: 48.6 kU/L; Timothy: 36.2 kU/L\n\nSEASON AFFECTED: February-October (high sensitivity almost year-round)\nORAL ALLERGY SYNDROME: Present - react to raw apple, pear, peach, cherry (Bet v 1 cross-reactivity)\n\nMANAGEMENT:\n1. Intranasal fluticasone 2 sprays BID starting 2 weeks before season\n2. Oral antihistamine (fexofenadine 180mg daily during season)\n3. Olopatadine eye drops 0.2% daily for conjunctivitis\n4. Monitor pollen counts; limit outdoor activity on high-pollen days\n5. Sublingual immunotherapy (SLIT) tablets - birch and grass tablets initiated\n    "
+  },
+  {
+    "id": "doc-allergy-env-003",
+    "category": "allergy",
+    "subcategory": "Environment-PetDander",
+    "patient_id": "PT-5003",
+    "patient_name": "Michelle Clark",
+    "date": "2025-02-18",
+    "title": "Cat/Dog Dander Allergy - Michelle Clark",
+    "content": "\nENVIRONMENTAL ALLERGY ASSESSMENT - PET DANDER\n\nPatient: Michelle Clark | DOB: 1977-08-05 | MRN: MRN-5003\nAllergist: Dr. David Nakamura\n\nALLERGEN: Cat and Dog dander\nSEVERITY: SEVERE (Cat), MODERATE (Dog)\n\nSPT: Cat: 15mm; Dog: 9mm\nIgE: Fel d 1 (cat): 88.4 kU/L *** HIGHLY SENSITIZED ***; Can f 1 (dog): 24.6 kU/L\n\nREACTIONS ON EXPOSURE:\n- Immediate onset (<10 min) sneezing, rhinorrhea, conjunctivitis\n- Severe asthma exacerbation triggered by cat visits\n- Urticaria on skin contact with cats\n- Symptoms persist 4-6 hours after leaving cat environment (Fel d 1 remains airborne)\n\nNOTE: Cat allergen (Fel d 1) is extremely sticky and remains on clothing/hair for hours.\nSecond-hand exposure (via cat owners' clothing) can trigger symptoms.\n\nMANAGEMENT:\n1. Remove cats from home (primary recommendation - patient has cat; counseled on rehoming)\n2. If pet kept: HEPA filter, pet from bedroom, regular bathing of pet (limited efficacy)\n3. High-dose intranasal steroid (fluticasone furoate)\n4. Montelukast + antihistamine combination\n5. Asthma management: medium-high dose ICS\n6. Subcutaneous immunotherapy (SCIT) - initiated; reducing symptoms over time\n    "
+  },
+  {
+    "id": "doc-allergy-env-004",
+    "category": "allergy",
+    "subcategory": "Environment-Cockroach",
+    "patient_id": "PT-5004",
+    "patient_name": "Jerome Williams",
+    "date": "2025-04-20",
+    "title": "Cockroach Allergen Sensitivity - Jerome Williams",
+    "content": "\nENVIRONMENTAL ALLERGY ASSESSMENT - COCKROACH\n\nPatient: Jerome Williams | DOB: 2004-01-30 | MRN: MRN-5004\nAllergist: Dr. Karen Webb\n\nALLERGEN: German Cockroach (Blattella germanica)\nSEVERITY: MODERATE-SEVERE (Grade 3)\n\nSPT: Cockroach: 11mm - strongly positive\nIgE: Bla g 2: 38.6 kU/L; Bla g 5: 22.4 kU/L\n\nCLINICAL SIGNIFICANCE: Cockroach allergy is strongly associated with urban asthma\nmorbidity, particularly in inner-city pediatric populations.\n\nIMPACT ON ASTHMA:\nPatient has moderate persistent asthma (FEV1 70% predicted) with frequent exacerbations.\nCockroach sensitization identified as primary trigger. Apartment building known to have\ncockroach infestation.\n\nENVIRONMENTAL CONTROL:\n1. Pest management: Professional extermination (non-spray methods if possible)\n2. Store food in sealed containers\n3. Fix water leaks (cockroaches seek moisture)\n4. Seal cracks and gaps in walls, floors\n5. HEPA vacuum regularly\n6. Allergen-proof mattress/pillow covers (cockroach allergen in dust)\n\nTREATMENT:\n1. Budesonide/formoterol 160/4.5 BID (controller)\n2. Albuterol PRN rescue inhaler\n3. Intranasal corticosteroid for rhinitis\n4. Referral to housing assistance program for environmental remediation\n    "
+  },
+  {
+    "id": "doc-allergy-skin-001",
+    "category": "allergy",
+    "subcategory": "Skin-AtopicDermatitis",
+    "patient_id": "PT-6001",
+    "patient_name": "Sophie Adams",
+    "date": "2025-03-10",
+    "title": "Atopic Dermatitis Assessment - Sophie Adams",
+    "content": "\nDERMATOLOGY ASSESSMENT - ATOPIC DERMATITIS (ECZEMA)\n\nPatient: Sophie Adams | DOB: 2016-04-12 | MRN: MRN-6001\nAge: 8 years | Dermatologist: Dr. Rebecca Lane\n\nDIAGNOSIS: Moderate-Severe Atopic Dermatitis (ICD-10: L20.9)\nEASI Score: 28.4/72 (Moderate-Severe)\nIGA Score: 3 (Moderate)\nSCORAD: 52/103 (Moderate)\n\nAFFECTED AREAS:\n- Antecubital fossa (elbow creases): bilateral - ACTIVE FLARE\n- Popliteal fossa (knee creases): bilateral - CHRONIC lichenification\n- Neck and face: intermittent\n- Trunk: scattered patches\n\nASSOCIATED ATOPIC CONDITIONS (Atopic March):\n- Food allergy: Egg (resolved), Milk (low level sensitization)\n- Allergic rhinitis: Dust mite primary trigger\n- Asthma: Mild intermittent\n\nTRIGGER FACTORS:\nHeat, sweating, wool clothing, synthetic fabrics, fragranced products, stress,\nviral infections, certain foods (egg during flares)\n\nCURRENT TREATMENT REGIMEN:\n1. Topical fluticasone 0.05% cream - BID during flares (thin layer to affected areas)\n2. Tacrolimus 0.03% ointment - maintenance BID on face/sensitive areas\n3. Ceramide-based emollient (CeraVe) - liberally BID minimum (wet dressing technique during flares)\n4. Oral cetirizine 5mg at bedtime for pruritus\n5. Bleach baths: 0.005% (1 tsp bleach per gallon) twice weekly to reduce S. aureus colonization\n\nESCALATION CONSIDERATIONS:\nIf inadequate control with topical therapy:\n- Dupilumab (Dupixent) - FDA approved age 6+; discuss with family\n- Phototherapy (NB-UVB) - option for extensive disease\n    "
+  },
+  {
+    "id": "doc-allergy-skin-002",
+    "category": "allergy",
+    "subcategory": "Skin-ContactDermatitis",
+    "patient_id": "PT-6002",
+    "patient_name": "Richard Morgan",
+    "date": "2025-01-25",
+    "title": "Allergic Contact Dermatitis - Nickel & Fragrance - Richard Morgan",
+    "content": "\nDERMATOLOGY ASSESSMENT - ALLERGIC CONTACT DERMATITIS\n\nPatient: Richard Morgan | DOB: 1987-05-16 | MRN: MRN-6002\nDermatologist: Dr. Rebecca Lane\n\nDIAGNOSIS: Allergic Contact Dermatitis (ACD) to multiple allergens\n\nPATCH TESTING RESULTS (TRUE Test + Extended Series):\nNickel sulfate:           ++ POSITIVE (strong reaction, vesicular at D4)\nCobalt chloride:          + POSITIVE (moderate at D4)\nFragrance mix I:          ++ POSITIVE\nBalsam of Peru:           + POSITIVE\nFormaldehyde:             + POSITIVE\np-Phenylenediamine (PPD): ++ POSITIVE (hair dye primary allergen)\nNeomycin sulfate:         + POSITIVE (topical antibiotic allergy)\nPreservative mix:         + POSITIVE\n\nCLINICAL PRESENTATION:\n- Chronic eczematous rash at belt buckle, watch band, ear piercing sites (nickel)\n- Perioral and neck rash after wearing fragranced products\n- Severe scalp/hairline/neck reaction after hair dyeing (PPD)\n- Rash after applying neomycin-containing antibiotic ointment\n\nALLERGEN AVOIDANCE GUIDANCE:\nNickel: Avoid costume jewelry, stainless steel alloys, belt buckles with metal, watch bands\nFragrance: Use fragrance-free products exclusively (soap, shampoo, lotion, deodorant)\nPPD (Hair dye): Avoid all permanent/semi-permanent hair dyes; henna products may cross-react\nNeomycin: Do NOT use Neosporin, triple antibiotic ointment; use mupirocin instead\n\nTREATMENT:\n1. Mometasone 0.1% cream BID for active flares (2 weeks max on face)\n2. Clobetasol 0.05% for thick/lichenified plaques (hands/body - 2 weeks max)\n3. Tacrolimus 0.1% for maintenance on face\n4. Strict allergen avoidance is the definitive treatment\n    "
+  },
+  {
+    "id": "doc-allergy-skin-003",
+    "category": "allergy",
+    "subcategory": "Skin-ChronicUrticaria",
+    "patient_id": "PT-6003",
+    "patient_name": "Victoria Hughes",
+    "date": "2025-04-03",
+    "title": "Chronic Spontaneous Urticaria - Victoria Hughes",
+    "content": "\nALLERGY/IMMUNOLOGY ASSESSMENT - CHRONIC SPONTANEOUS URTICARIA\n\nPatient: Victoria Hughes | DOB: 1971-09-24 | MRN: MRN-6003\nAllergist: Dr. Margaret Stone\n\nDIAGNOSIS: Chronic Spontaneous Urticaria (CSU) - Duration >6 weeks\nUAS7 Score: 22/42 (Moderate-Severe control issue)\n\nWORKUP:\nTotal IgE: 180 IU/mL (elevated)\nAnti-Fc\u03b5RI\u03b1 IgG: Positive (autoimmune CSU subtype)\nANA: 1:80 speckled (borderline)\nThyroid antibodies: Anti-TPO elevated (142 IU/mL)\nBasophil activation test: Autologous serum skin test (ASST): POSITIVE\n\nTRIGGERS IDENTIFIED:\nSpontaneous (no identifiable trigger): 60% of episodes\nKnown aggravators: NSAIDs, heat, stress, tight clothing\n\nCONTRAINDICATIONS DUE TO URTICARIA EXACERBATION:\n- NSAIDs/Aspirin: Strongly aggravate urticaria (COX-1 inhibition)\n- ACE inhibitors: Can cause angioedema independently\n- Alcohol: Aggravates symptoms via histamine release\n\nTREATMENT LADDER:\nStep 1 (current): Cetirizine 10mg BID (up to 4x standard dose per EAACI guidelines)\nStep 2 (add if needed): Montelukast 10mg daily\nStep 3 (escalate): Omalizumab (Xolair) 300mg SC every 4 weeks - INDICATED given severity\nNOTE: Omalizumab is FDA-approved for CSU; antihistamine-refractory cases\n\nANGIOEDEMA HISTORY: 2 episodes of lip/tongue angioedema\nEpiPen 0.3mg prescribed for angioedema episodes\n    "
+  },
+  {
+    "id": "doc-allergy-skin-004",
+    "category": "allergy",
+    "subcategory": "Skin-DrugRash",
+    "patient_id": "PT-6004",
+    "patient_name": "Mark Davis",
+    "date": "2025-03-30",
+    "title": "Drug Hypersensitivity Skin Reaction - Amoxicillin - Mark Davis",
+    "content": "\nALLERGY ASSESSMENT - DRUG HYPERSENSITIVITY REACTION\n\nPatient: Mark Davis | DOB: 1968-06-03 | MRN: MRN-6004\nAllergist: Dr. Robert Hayes\n\nALLERGEN: Amoxicillin (Penicillin-class antibiotic)\nREACTION TYPE: Maculopapular drug exanthem (non-urticarial rash)\nSEVERITY: MILD-MODERATE (Grade 2) - Not anaphylaxis\n\nHISTORY:\nPatient developed widespread maculopapular rash on day 5 of amoxicillin 875mg BID\nfor sinusitis. Rash involved trunk and extremities (no mucosal involvement, no urticaria,\nno respiratory symptoms, no hypotension). Rash resolved 5 days after drug discontinuation.\n\nIMPORTANT CLINICAL NOTE:\nMaculopapular exanthem occurring after 5+ days of penicillin more likely represents:\n1. Ampicillin/amoxicillin-specific rash (in EBV mononucleosis - up to 80% rash rate)\n   \u2192 EBV IgM: POSITIVE at time of reaction (confirmed viral etiology of rash)\n2. True IgE-mediated penicillin allergy is LESS LIKELY given delayed, non-urticarial pattern\n\nPENICILLIN SKIN TEST PERFORMED (2025):\nPenicilloyl-polylysine (PPL/Pre-Pen): NEGATIVE\nPenicillin G minor determinant: NEGATIVE\nAmoxicillin intradermal: NEGATIVE\nGraded oral challenge: PASSED (amoxicillin 250mg \u2192 500mg \u2192 875mg without reaction)\n\nCONCLUSION:\nPENICILLIN ALLERGY LABEL REMOVED - Patient is NOT allergic to penicillin.\nOriginal reaction was likely EBV-related drug exanthem, not true penicillin allergy.\nPatient may receive amoxicillin, ampicillin, and all penicillins safely.\nCephalosporins and carbapenems also safe.\n    "
+  },
+  {
+    "id": "doc-radiology-001",
+    "category": "radiology",
+    "subcategory": "X-Ray Chest",
+    "patient_id": "PT-7001",
+    "patient_name": "William Turner",
+    "date": "2025-04-08",
+    "ordering_physician": "Dr. Alan Carter",
+    "radiologist": "Dr. Jennifer Shaw",
+    "title": "Chest X-Ray - William Turner",
+    "content": "\nRADIOLOGY REPORT - CHEST X-RAY (PA and Lateral)\n\nPatient: William Turner | DOB: 1950-03-15 | MRN: MRN-7001\nDate: 2025-04-08\nOrdering Physician: Dr. Alan Carter (Cardiology)\nRadiologist: Dr. Jennifer Shaw\n\nCLINICAL INDICATION: Dyspnea, suspected heart failure\n\nTECHNIQUE:\nPA and lateral chest radiograph obtained in the radiology department.\nTechnical quality: Adequate.\n\nFINDINGS:\n\nHeart: Cardiomegaly present. Cardiothoracic ratio approximately 0.58 (normal <0.50).\nLeft ventricular enlargement pattern.\n\nMediastinum: Superior mediastinum mildly widened. No pneumomediastinum.\n\nLungs:\n- Bilateral perihilar haze and haziness consistent with pulmonary vascular\n  congestion/interstitial edema\n- Kerley B lines visible in right lower lobe (horizontal lines at lung periphery)\n- Small bilateral pleural effusions (right > left), blunting of costophrenic angles\n- No focal consolidation, mass, or pneumothorax identified\n- Mild vascular redistribution to upper zones (cephalization pattern)\n\nPleura: Small bilateral pleural effusions as described.\n\nBones: Mild degenerative changes in thoracic spine. No acute fracture.\n\nIMPRESSION:\n1. Moderate cardiomegaly with evidence of pulmonary venous hypertension and interstitial\n   pulmonary edema - findings consistent with congestive heart failure/ADHF\n2. Small bilateral pleural effusions\n3. No pneumonia, pneumothorax, or pulmonary embolism identified on plain film\n   (CT-PA recommended if PE suspected)\n\nRECOMMENDATION:\nClinical correlation with BNP, echocardiogram, and response to diuretic therapy.\nIf respiratory status deteriorates, consider CT chest with contrast.\n    "
+  },
+  {
+    "id": "doc-radiology-002",
+    "category": "radiology",
+    "subcategory": "CT Abdomen",
+    "patient_id": "PT-7002",
+    "patient_name": "Sandra Miller",
+    "date": "2025-03-28",
+    "ordering_physician": "Dr. Paul Stevens",
+    "radiologist": "Dr. James Cooper",
+    "title": "CT Abdomen & Pelvis - Sandra Miller",
+    "content": "\nRADIOLOGY REPORT - CT ABDOMEN & PELVIS WITH CONTRAST\n\nPatient: Sandra Miller | DOB: 1965-11-08 | MRN: MRN-7002\nDate: 2025-03-28\nOrdering Physician: Dr. Paul Stevens (Gastroenterology)\nRadiologist: Dr. James Cooper\n\nCLINICAL INDICATION: RUQ pain, elevated liver enzymes, rule out biliary pathology\n\nTECHNIQUE:\nMultidetector CT of abdomen and pelvis performed with IV contrast (portal venous phase).\nNo oral contrast administered. No prior imaging available for comparison.\n\nFINDINGS:\n\nLiver: Mild hepatomegaly. Liver parenchyma shows heterogeneous enhancement.\nIntrahepatic bile ducts: No intrahepatic biliary dilation.\nNo focal hepatic lesion identified.\n\nGallbladder: Multiple cholelithiasis (gallstones) present, largest measuring 1.8 cm.\nGallbladder wall: Mildly thickened at 4mm (upper normal).\nPericholecystic fluid: Small amount present.\nCommon bile duct (CBD): Mildly dilated at 9mm (normal <7mm).\n\nPancreas: Normal size, enhancement, and parenchymal attenuation. No ductal dilation.\nNo peripancreatic fat stranding.\n\nSpleen: Normal size and attenuation (11.4 cm in craniocaudal dimension).\n\nKidneys: Bilateral kidneys normal in size and enhancement. No hydronephrosis. No renal calculi.\n\nBowel: No bowel obstruction. No wall thickening. Incidental mild sigmoid diverticulosis.\n\nLymph nodes: No significantly enlarged abdominal or pelvic lymph nodes.\n\nPeritoneum/Mesentery: Small volume free fluid in pelvis.\n\nIMPRESSION:\n1. Cholelithiasis with mildly thickened gallbladder wall and pericholecystic fluid -\n   findings suggest acute/subacute cholecystitis; clinical correlation required\n2. Mild common bile duct dilation (9mm) - choledocholithiasis cannot be excluded;\n   MRCP recommended for further evaluation\n3. Hepatomegaly without focal lesion\n\nRECOMMENDATIONS:\n1. Surgical consultation for possible cholecystectomy\n2. MRCP for CBD evaluation to exclude choledocholithiasis\n3. Gastroenterology follow-up\n    "
+  },
+  {
+    "id": "doc-radiology-003",
+    "category": "radiology",
+    "subcategory": "MRI Brain",
+    "patient_id": "PT-7003",
+    "patient_name": "Patricia Newman",
+    "date": "2025-02-15",
+    "ordering_physician": "Dr. Marcus Lee",
+    "radiologist": "Dr. Jennifer Shaw",
+    "title": "MRI Brain with and without Contrast - Patricia Newman",
+    "content": "\nRADIOLOGY REPORT - MRI BRAIN WITH AND WITHOUT CONTRAST\n\nPatient: Patricia Newman | DOB: 1962-07-30 | MRN: MRN-7003\nDate: 2025-02-15\nOrdering Physician: Dr. Marcus Lee (Neurology)\nRadiologist: Dr. Jennifer Shaw\n\nCLINICAL INDICATION: New onset seizures, rule out mass lesion or demyelinating disease\n\nTECHNIQUE:\nMRI brain performed at 3.0 Tesla. Sequences: T1, T2, FLAIR, DWI, T1 post-contrast,\nSWI, 3D MPRAGE. No prior MRI available.\n\nFINDINGS:\n\nBrain parenchyma:\n- Right temporal-parietal junction: 2.3 x 1.8 x 2.1 cm ring-enhancing lesion with\n  surrounding T2/FLAIR hyperintensity (vasogenic edema). Significant mass effect on\n  adjacent sulci. DWI: Restricted diffusion at lesion rim.\n- No additional lesions identified.\n- No midline shift.\n- No hydrocephalus.\n- Remaining cortex, basal ganglia, thalami, brainstem, cerebellum: Normal.\n\nWhite matter: Mild periventricular and subcortical white matter T2 changes, age-appropriate\nfor 62 years. No acute demyelinating plaques.\n\nVentricles/CSF: Mild generalized cortical atrophy and sulcal prominence, age-appropriate.\nVentricular system normal in size.\n\nCranial nerves: No cranial nerve enhancement.\n\nIMPRESSION:\n1. CRITICAL FINDING - Right temporal-parietal ring-enhancing lesion (2.3 cm) with\n   surrounding vasogenic edema.\n   Differential diagnosis (in order of likelihood):\n   a. High-grade glioma (GBM) - most likely in this age group\n   b. Brain metastasis - single lesion; systemic workup required\n   c. Brain abscess - clinical history should be correlated\n   d. Tumefactive MS - less likely given age and imaging features\n\nURGENT RECOMMENDATIONS:\n1. URGENT neurosurgery consultation for possible biopsy/resection\n2. CT chest/abdomen/pelvis to evaluate for primary malignancy (metastasis workup)\n3. Dexamethasone for cerebral edema management\n4. Anti-epileptic medication optimization\n5. MRI spine if considering CNS metastatic disease\n    "
+  },
+  {
+    "id": "doc-radiology-004",
+    "category": "radiology",
+    "subcategory": "X-Ray Knee",
+    "patient_id": "PT-7004",
+    "patient_name": "Henry Campbell",
+    "date": "2025-04-18",
+    "ordering_physician": "Dr. Christopher Walsh",
+    "radiologist": "Dr. James Cooper",
+    "title": "X-Ray Right Knee - Henry Campbell",
+    "content": "\nRADIOLOGY REPORT - RIGHT KNEE X-RAY (3 VIEWS)\n\nPatient: Henry Campbell | DOB: 1951-06-22 | MRN: MRN-7004\nDate: 2025-04-18\nOrdering Physician: Dr. Christopher Walsh (Orthopedics)\nRadiologist: Dr. James Cooper\n\nCLINICAL INDICATION: Bilateral knee pain, difficulty walking, prior injury\n\nTECHNIQUE:\nRight knee: AP, lateral, and Merchant (patellofemoral) views.\n\nFINDINGS:\n\nJoint Space:\n- Medial compartment: Moderate to severe joint space narrowing (1.5mm, normal >3mm)\n- Lateral compartment: Mild joint space narrowing (2.8mm)\n- Patellofemoral compartment: Mild narrowing with lateral patellar tilt\n\nOsteophytes:\n- Medial femoral condyle: Large marginal osteophytes\n- Medial tibial plateau: Large osteophytes\n- Lateral femoral condyle: Moderate osteophytes\n- Tibial spines: Prominent\n\nSubchondral bone:\n- Medial tibial plateau: Subchondral sclerosis and cystic changes\n\nAlignment: Mild varus alignment (bow-legged, ~4 degrees). This loads the medial compartment.\nSoft tissues: No significant joint effusion. No calcification in soft tissues.\n\nKellgren-Lawrence Grade: Grade 3/4 (moderate-severe OA, medial compartment)\n\nIMPRESSION:\n1. Moderate-severe medial compartment osteoarthritis of the right knee (KL Grade 3-4)\n2. Mild patellofemoral osteoarthritis\n3. Mild varus malalignment\n\nDIFFERENTIAL DIAGNOSES:\n1. Primary osteoarthritis (most likely, given age and distribution)\n2. Post-traumatic arthritis (if prior injury)\n\nRECOMMENDATIONS:\n1. Orthopedic consultation for surgical evaluation (TKR consideration)\n2. Physiotherapy, quadriceps strengthening\n3. Weight loss counseling (reduces knee joint loading)\n4. Intra-articular corticosteroid injection for symptomatic relief\n5. MRI if ligamentous/meniscal pathology suspected\n    "
+  },
+  {
+    "id": "doc-radiology-005",
+    "category": "radiology",
+    "subcategory": "Ultrasound Thyroid",
+    "patient_id": "PT-7005",
+    "patient_name": "Cynthia Evans",
+    "date": "2025-01-14",
+    "ordering_physician": "Dr. Emily Davis",
+    "radiologist": "Dr. Jennifer Shaw",
+    "title": "Thyroid Ultrasound - Cynthia Evans",
+    "content": "\nRADIOLOGY REPORT - THYROID ULTRASOUND\n\nPatient: Cynthia Evans | DOB: 1978-10-02 | MRN: MRN-7005\nDate: 2025-01-14\nOrdering Physician: Dr. Emily Davis (Endocrinology)\nRadiologist: Dr. Jennifer Shaw\n\nCLINICAL INDICATION: Elevated TSH, known hypothyroidism, nodule evaluation\n\nTECHNIQUE:\nHigh-resolution B-mode and Doppler ultrasound of the thyroid gland.\n\nFINDINGS:\n\nThyroid Gland:\nSize: Right lobe: 4.8 x 1.8 x 2.0 cm. Left lobe: 4.6 x 1.7 x 1.9 cm. Isthmus: 0.4 cm.\nOverall: Normal size.\nEchogenicity: Diffusely heterogeneous with a coarsened echotexture and decreased\nechogenicity bilaterally - consistent with chronic thyroiditis (Hashimoto's pattern).\nVascularity (Doppler): Mildly increased parenchymal vascularity.\n\nThyroid Nodules:\n1. Right lobe - mid-pole (dominant nodule):\n   Size: 1.4 x 1.2 x 1.3 cm\n   Character: Hypoechoic, solid, well-defined borders, no calcifications\n   ACR TI-RADS Score: TR3 (mildly suspicious)\n   \u2192 Recommendation: FNA if >1.5 cm (currently 1.4 cm - close follow-up)\n\n2. Left lobe - lower pole:\n   Size: 0.6 x 0.5 cm\n   Character: Hyperechoic, with thin halo, no calcifications\n   ACR TI-RADS Score: TR2 (not suspicious)\n   \u2192 Recommendation: No FNA; routine follow-up\n\nParathyroid glands: Not visualized.\nRegional lymph nodes: No abnormal cervical lymphadenopathy.\n\nIMPRESSION:\n1. Diffuse thyroid heterogeneity consistent with Hashimoto's thyroiditis\n2. Right mid-lobe thyroid nodule, 1.4 cm, TI-RADS TR3 - follow-up ultrasound\n   in 1 year; FNA if growth to >1.5 cm\n3. Left lower pole benign-appearing nodule - routine follow-up\n\nRECOMMENDATIONS:\n1. Follow-up thyroid ultrasound in 12 months to assess nodule growth\n2. Continue management of Hashimoto's thyroiditis with thyroid hormone replacement\n3. TSH/fT4 monitoring every 6-12 months\n    "
+  },
+  {
+    "id": "doc-radiology-006",
+    "category": "radiology",
+    "subcategory": "CT Chest",
+    "patient_id": "PT-7006",
+    "patient_name": "Lawrence Reed",
+    "date": "2025-03-05",
+    "ordering_physician": "Dr. Nancy Foster",
+    "radiologist": "Dr. James Cooper",
+    "title": "CT Chest High Resolution - Lawrence Reed",
+    "content": "\nRADIOLOGY REPORT - HIGH RESOLUTION CT CHEST (HRCT)\n\nPatient: Lawrence Reed | DOB: 1945-08-18 | MRN: MRN-7006\nDate: 2025-03-05\nOrdering Physician: Dr. Nancy Foster (Pulmonology)\nRadiologist: Dr. James Cooper\n\nCLINICAL INDICATION: Progressive dyspnea, dry cough, bibasilar crackles, evaluate for ILD\n\nTECHNIQUE:\nHRCT chest with inspiratory and expiratory phases. No IV contrast.\n\nFINDINGS:\n\nLungs:\nDistribution: Bilateral, predominantly subpleural and basal distribution.\nGround-glass opacities: Bilateral subpleural ground-glass opacities, more prominent\nat bases.\nReticulation: Bilateral subpleural reticulation with thickened interlobular septae.\nHoneycombing: Mild subpleural honeycombing in bilateral lower lobes, 1-2 layers deep.\nTraction bronchiectasis: Present bilaterally in lower lobes.\n\nPattern: Usual Interstitial Pneumonia (UIP) pattern - honeycombing + basal subpleural\nreticulation with traction bronchiectasis.\n\nFocal lesions: No pulmonary nodule, mass, or consolidation.\nPleural: No pleural effusion. No pneumothorax.\nMediastinum: No mediastinal lymphadenopathy. Normal cardiac silhouette.\n\nIMPRESSION:\n1. Bilateral subpleural basal fibrosis with UIP (Usual Interstitial Pneumonia) pattern -\n   findings most consistent with Idiopathic Pulmonary Fibrosis (IPF)\n2. No features of hypersensitivity pneumonitis, sarcoidosis, or other ILD\n\nDIFFERENTIAL DIAGNOSES:\n1. Idiopathic Pulmonary Fibrosis (IPF) - most likely (age, smoking history, UIP pattern)\n2. UIP pattern from connective tissue disease (CTD-ILD) - check ANA, RF, anti-CCP\n3. Fibrotic hypersensitivity pneumonitis\n\nRECOMMENDATIONS:\n1. Pulmonology/ILD specialist consultation\n2. PFTs with DLCO (restrictive pattern expected in IPF)\n3. Autoimmune serology: ANA, RF, anti-CCP, anti-Scl70, anti-Jo1\n4. Surgical lung biopsy if diagnosis uncertain\n5. Initiate antifibrotic therapy (nintedanib or pirfenidone) if IPF confirmed\n    "
+  },
+  {
+    "id": "doc-radiology-007",
+    "category": "radiology",
+    "subcategory": "Ultrasound Abdomen",
+    "patient_id": "PT-7007",
+    "patient_name": "Dorothy Phillips",
+    "date": "2025-04-25",
+    "ordering_physician": "Dr. Paul Stevens",
+    "radiologist": "Dr. Jennifer Shaw",
+    "title": "Abdominal Ultrasound - Dorothy Phillips",
+    "content": "\nRADIOLOGY REPORT - ABDOMINAL ULTRASOUND\n\nPatient: Dorothy Phillips | DOB: 1968-02-14 | MRN: MRN-7007\nDate: 2025-04-25\nOrdering Physician: Dr. Paul Stevens (Gastroenterology)\nRadiologist: Dr. Jennifer Shaw\n\nCLINICAL INDICATION: Hepatomegaly, elevated transaminases, fatty liver disease screening\n\nTECHNIQUE:\nComprehensive abdominal ultrasound with B-mode and Doppler evaluation.\n\nFINDINGS:\n\nLiver: Enlarged liver (19.2 cm at midclavicular line; normal <16 cm). Diffusely increased\nechogenicity with posterior acoustic attenuation - consistent with moderate-severe hepatic\nsteatosis (fatty infiltration). Normal hepatic vasculature. No focal hepatic lesion.\nNo intrahepatic biliary dilation. Portal vein diameter 12mm (normal <13mm).\n\nGallbladder: Normal size and wall thickness. No cholelithiasis. No pericholecystic fluid.\nCommon bile duct: 4mm (normal). No biliary dilation.\n\nPancreas: Partially visualized due to overlying bowel gas. No discrete pancreatic mass.\nPancreatic duct not dilated.\n\nSpleen: Mildly enlarged (13.8 cm; normal <12 cm). Homogeneous echotexture.\nNote: Splenomegaly may indicate early portal hypertension.\n\nKidneys: Right kidney 10.2 cm, left kidney 10.8 cm. Normal cortical thickness and\nechogenicity. No hydronephrosis. No renal calculi identified.\n\nAorta: Normal caliber (2.1 cm). No aneurysmal dilation.\n\nAscites: No free intraperitoneal fluid.\n\nIMPRESSION:\n1. Moderate-severe hepatic steatosis (NAFLD/MASLD pattern) with hepatomegaly\n2. Mild splenomegaly - consider early portal hypertension vs. systemic cause\n3. No cholelithiasis, biliary dilation, or focal hepatic lesion\n\nRECOMMENDATIONS:\n1. Fibroscan (liver elastography) to assess degree of hepatic fibrosis\n2. Metabolic workup: HbA1c, fasting lipids, BMI assessment\n3. Rule out secondary causes: hepatitis serology, autoimmune panel, TSH\n4. Gastroenterology referral for NAFLD management\n5. Repeat ultrasound in 12 months if managed conservatively\n    "
+  },
+  {
+    "id": "doc-training-001",
+    "category": "training",
+    "subcategory": "Medical Glossary",
+    "date": "2025-01-01",
+    "title": "Clinical Laboratory Reference Ranges & Medical Terminology",
+    "content": "\nCLINICAL LABORATORY REFERENCE RANGES & MEDICAL TERMINOLOGY\n\nHEMATOLOGY REFERENCE RANGES (Adult):\nWBC: 4.5-11.0 x10^9/L | RBC (M): 4.5-5.5 | RBC (F): 4.0-5.2 x10^12/L\nHemoglobin (M): 13.5-17.5 g/dL | Hemoglobin (F): 12.0-16.0 g/dL\nHematocrit (M): 41-53% | Hematocrit (F): 36-48%\nMCV: 80-100 fL | MCH: 27-33 pg | MCHC: 32-36 g/dL\nPlatelets: 150-400 x10^9/L | RDW: 11.5-14.5%\n\nCHEMISTRY REFERENCE RANGES:\nGlucose (fasting): 70-99 mg/dL | Prediabetes: 100-125 | DM: \u2265126\nHbA1c: Normal <5.7% | Prediabetes: 5.7-6.4% | DM: \u22656.5%\nCreatinine (M): 0.7-1.3 mg/dL | Creatinine (F): 0.5-1.1 mg/dL\nBUN: 7-25 mg/dL | Sodium: 136-145 mEq/L | Potassium: 3.5-5.1 mEq/L\nALT: 7-56 U/L | AST: 10-40 U/L | Total Bilirubin: 0.2-1.2 mg/dL\n\nLIPID PANEL TARGETS:\nTotal Cholesterol: <200 mg/dL | LDL (low risk): <130 | LDL (high risk): <70\nHDL (M): >40 mg/dL | HDL (F): >50 mg/dL | Triglycerides: <150 mg/dL\n\nTHYROID REFERENCE:\nTSH: 0.4-4.0 mIU/L | Free T4: 0.8-1.8 ng/dL | Free T3: 2.3-4.2 pg/mL\nHypothyroid: TSH >4.0, Low T4 | Hyperthyroid: TSH <0.4, High T4\n\nKEY MEDICAL ABBREVIATIONS:\nCBC = Complete Blood Count | BMP = Basic Metabolic Panel | LFT = Liver Function Tests\nKFT = Kidney Function Tests | TFT = Thyroid Function Tests | ABG = Arterial Blood Gas\nIV = Intravenous | PO = Per Oral | IM = Intramuscular | SC = Subcutaneous | BID = Twice daily\nTID = Three times daily | QID = Four times daily | PRN = As needed | AC = Before meals\nPC = After meals | HS = At bedtime | STAT = Immediately\n\nIgE ALLERGY CLASSES:\nClass 0: <0.35 kU/L (Negative) | Class 1: 0.35-0.70 (Doubtful) | Class 2: 0.71-3.5 (Low)\nClass 3: 3.51-17.5 (Moderate) | Class 4: 17.6-50.0 (High) | Class 5: 50.1-100 (Very High)\nClass 6: >100 kU/L (Extremely High)\n\nRADIOLOGY TERMS:\nConsolidation: Airspace filling with fluid/pus/cells\nGround Glass Opacity (GGO): Hazy increased opacity, vessels visible\nAtelectasis: Lung collapse | Pneumothorax: Air in pleural space\nPleural Effusion: Fluid in pleural space | Cardiomegaly: CTR >0.50\nHoneycombing: Cystic spaces indicating end-stage fibrosis (UIP pattern)\n    "
+  },
+  {
+    "id": "doc-training-002",
+    "category": "training",
+    "subcategory": "Clinical Guidelines",
+    "date": "2025-01-01",
+    "title": "Quick Reference Clinical Decision Guidelines",
+    "content": "\nCLINICAL DECISION SUPPORT - QUICK REFERENCE GUIDELINES\n\nANAPHYLAXIS RECOGNITION & TREATMENT:\nSigns: Urticaria + any of: airway compromise, hypotension, severe GI symptoms\nTreatment (ALL cases): Epinephrine 0.3mg IM (thigh) FIRST-LINE - no contraindications\nFollow with: IV fluids, H1/H2 antihistamines, corticosteroids (adjunct only)\nDischarge: Never discharge without 2-hour observation; prescribe 2x EpiPens\n\nSEVERITY GRADING (Ring & Messmer):\nGrade 1: Cutaneous only (hives, flushing)\nGrade 2: Moderate systemic symptoms (hypotension, tachycardia, GI)\nGrade 3: Anaphylaxis (severe bronchospasm, severe hypotension)\nGrade 4: Cardiac/respiratory arrest\n\nCROSS-REACTIVITY QUICK GUIDE:\nPeanuts \u2194 Tree nuts: 25-40% cross-reactivity risk\nNSAIDs \u2194 NSAIDs: HIGH class cross-reactivity (avoid all NSAIDs if one causes AERD)\nSulfa antibiotics: Cross-reactivity with non-antibiotic sulfonamides is LOW (structural differences)\nPenicillin \u2194 Cephalosporins: 1-2% cross-reactivity (safe to use, not contraindicated)\nPenicillin \u2194 Carbapenems: <1% (safe)\n\nHBA1C TREATMENT TARGETS:\nGeneral diabetic: <7.0% | Older patients, comorbidities: <8.0%\nYoung, T1DM, motivated: <6.5% | Pregnancy: <6.0%\n\nHEART FAILURE MEDICATIONS (GDMT):\nLVEF <40% (HFrEF): ACE/ARB/ARNI + Beta-blocker + MRA + SGLT-2 inhibitor\n- ARNI: Sacubitril/Valsartan (Entresto) - preferred over ACE if tolerated\n- Beta-blockers ONLY approved for HF: Carvedilol, Metoprolol succinate, Bisoprolol\n\nCKD STAGING (KDIGO):\nStage 1: eGFR \u226590 | Stage 2: 60-89 | Stage 3a: 45-59 | Stage 3b: 30-44\nStage 4: 15-29 | Stage 5: <15 (kidney failure)\nAt all stages: Avoid NSAIDs, adjust drug doses, monitor K+ and creatinine\n\nSPIROMETRY INTERPRETATION:\nObstructive pattern: FEV1/FVC <0.70, FEV1 reduced\nRestrictive pattern: FVC reduced, FEV1/FVC normal or increased\nMixed pattern: Both FEV1/FVC <0.70 AND FVC reduced\n\nASTHMA SEVERITY CLASSIFICATION:\nIntermittent: Symptoms \u22642 days/week, SABA \u22642/week, night \u22642x/month\nMild persistent: >2 days/week but not daily, night 3-4x/month\nModerate persistent: Daily symptoms, night >1x/week, SABA daily\nSevere persistent: Continuous symptoms, frequent nights, limited activity\n    "
+  },
+  {
+    "id": "doc-training-003",
+    "category": "training",
+    "subcategory": "Drug Interactions",
+    "date": "2025-01-01",
+    "title": "Common Drug Interactions & Contraindication Reference",
+    "content": "\nDRUG INTERACTION & CONTRAINDICATION REFERENCE\n\nCRITICAL DRUG INTERACTIONS (Avoid Combinations):\n1. Warfarin + NSAIDs \u2192 Increased bleeding risk (GI hemorrhage)\n2. Warfarin + Fluconazole \u2192 Markedly elevated INR (CYP2C9 inhibition)\n3. ACE inhibitor + ARB + NSAID \u2192 Triple whammy: Acute kidney injury\n4. MAOIs + SSRIs/SNRIs \u2192 Serotonin syndrome (potentially fatal)\n5. MAOIs + Tramadol \u2192 Serotonin syndrome\n6. Metformin + Contrast dye \u2192 Hold metformin 48h before/after IV contrast (AKI risk)\n7. QT-prolonging drugs + QT-prolonging drugs \u2192 Torsades de pointes (fatal arrhythmia)\n   QT drugs: Azithromycin, Haloperidol, Methadone, Quinidine, Sotalol, Terfenadine\n\nALLERGY DRUG INTERACTIONS:\n- Epinephrine + Non-selective beta-blockers (propranolol): Epinephrine may be ineffective\n  in anaphylaxis; ALSO risk of severe hypertension followed by reflex bradycardia\n- Antihistamines + CNS depressants (opioids, benzodiazepines): Enhanced sedation\n- Corticosteroids + NSAIDs: Increased GI ulceration risk\n\nMEDICATIONS REQUIRING DOSE ADJUSTMENT IN RENAL IMPAIRMENT (eGFR <30):\n- Metformin: CONTRAINDICATED eGFR <30\n- Enoxaparin: Dose reduce significantly\n- Ciprofloxacin: Reduce dose\n- Gabapentin/Pregabalin: Dose reduce significantly\n- Digoxin: Dose reduce (narrow therapeutic index)\n- Avoid NSAIDs in any significant CKD\n\nMEDICATIONS TO AVOID IN HEPATIC IMPAIRMENT:\n- Statins: Use with caution; contraindicated in active liver disease\n- Acetaminophen: Reduce dose (<2g/day); avoid with alcohol use\n- Methotrexate: Hepatotoxic, monitor LFTs\n\nCONTRAINDICATIONS IN SPECIFIC CONDITIONS:\n- Beta-blockers: Contraindicated in decompensated asthma/COPD (bronchospasm)\n  EXCEPTION: Cardioselective beta-blockers (metoprolol) can be used cautiously in stable asthma\n- ACE inhibitors: Contraindicated in pregnancy (teratogenic - fetopathy)\n- NSAIDs: Contraindicated in CKD, heart failure, aspirin-exacerbated respiratory disease\n- Fluoroquinolones: Caution in tendon disorders, QT prolongation, seizure history\n- Tetracyclines: Contraindicated in pregnancy and children <8 years\n\nFOOD-DRUG INTERACTIONS:\n- Warfarin + Vitamin K foods (leafy greens): Variable INR - maintain consistent intake\n- Grapefruit + Statins (simvastatin, lovastatin): Rhabdomyolysis risk (CYP3A4 inhibition)\n- Grapefruit + Calcium channel blockers: Enhanced effect\n- MAOIs + Tyramine-rich foods (aged cheese, wine, cured meats): Hypertensive crisis\n- Ciprofloxacin + Dairy/calcium: Reduced antibiotic absorption (separate by 2 hours)\n    "
+  }
+]
