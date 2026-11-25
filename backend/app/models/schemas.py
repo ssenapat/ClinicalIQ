@@ -21,6 +21,7 @@ class QueryType(str, Enum):
 class ClinicalQueryRequest(BaseModel):
     query: str = Field(..., min_length=5, max_length=2000)
     patient_id: str = Field(..., description="Patient ID — required for all queries")
+    thread_id: Optional[str] = Field(None, max_length=64, description="Optional conversation ID for grouping executions")
 
 
 class ExtractedEntity(BaseModel):
@@ -35,6 +36,8 @@ class AgentCost(BaseModel):
     output_tokens: int = 0
     total_tokens: int = 0
     cost_usd: float = 0.0
+    usage_known: Optional[bool] = None
+    price_known: Optional[bool] = None
 
 
 class LabAnalysis(BaseModel):

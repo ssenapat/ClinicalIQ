@@ -77,6 +77,41 @@ def _extract_drug_mentions(query: str) -> list[str]:
     return [drug for drug in _COMMON_DRUGS if drug in query_lower]
 
 
+
+def _as_str_list(value) -> list[str]:
+    """Coerce an LLM-provided field into a flat list of strings.
+
+    The model sometimes returns a dict (e.g. {drug: [alternatives]}), a single
+    string, or null where a list is expected.
+    """
+    if value is None:
+        return []
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, dict):
+        items = []
+        for k, v in value.items():
+            items.extend(_as_str_list(v) or [str(k)])
+        return items
+    if isinstance(value, (list, tuple, set)):
+        items = []
+        for v in value:
+            items.extend(_as_str_list(v))
+        return items
+    return [str(value)]
+
+
+def _normalize_allergy_data(data: dict) -> dict:
+    data = dict(data) if isinstance(data, dict) else dict(_FALLBACK)
+    for key in ("contraindicated_drugs", "safe_alternatives", "cross_reactivities"):
+        if key in data:
+            data[key] = _as_str_list(data[key])
+    sev = data.get("severity_levels")
+    data["severity_levels"] = (
+        {str(k): str(v) for k, v in sev.items()} if isinstance(sev, dict) else {}
+    )
+    return data
+
 async def allergy_safety_node(state: ClinicalState) -> dict:
     """LangGraph node: checks allergy safety with confidence scoring and HITL triggering."""
     from app.agents.orchestrator import get_llm
@@ -111,7 +146,7 @@ async def allergy_safety_node(state: ClinicalState) -> dict:
             agent_name="allergy_safety",
             callbacks=callbacks,
         )
-        allergy_data = parse_json_response(result.content, _FALLBACK)
+        allergy_data = _normalize_allergy_data(parse_json_response(result.content, _FALLBACK))
         usage = extract_usage(result, s.ai_model)
     except Exception:
         allergy_data = _FALLBACK

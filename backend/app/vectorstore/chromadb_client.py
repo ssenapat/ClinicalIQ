@@ -1,7 +1,9 @@
 from __future__ import annotations
+from pathlib import Path
 import chromadb
 from app.config import get_settings
 
+_BACKEND_DIR = Path(__file__).resolve().parents[2]
 _client = None
 _collection = None
 
@@ -18,40 +20,28 @@ def _get_embedding_function():
     return DefaultEmbeddingFunction()
 
 
-def get_client() -> chromadb.CloudClient:
+def get_client() -> chromadb.ClientAPI:
+    """Local on-disk Chroma (SQLite + HNSW files under chroma_persist_dir)."""
     global _client
     if _client is None:
         s = get_settings()
-        _client = chromadb.CloudClient(
-            api_key=s.chroma_api_key,
-            tenant=s.chroma_tenant,
-            database=s.chroma_database,
-        )
+        path = Path(s.chroma_persist_dir)
+        if not path.is_absolute():
+            path = _BACKEND_DIR / path
+        path.mkdir(parents=True, exist_ok=True)
+        _client = chromadb.PersistentClient(path=str(path))
     return _client
 
 
 def get_collection():
     global _collection
     if _collection is None:
-        client = get_client()
         s = get_settings()
-        ef = _get_embedding_function()
-        try:
-            _collection = client.get_or_create_collection(
-                name=s.chroma_collection_name,
-                embedding_function=ef,
-                metadata={"hnsw:space": "cosine"},
-            )
-        except Exception:
-            try:
-                client.delete_collection(s.chroma_collection_name)
-            except Exception:
-                pass
-            _collection = client.create_collection(
-                name=s.chroma_collection_name,
-                embedding_function=ef,
-                metadata={"hnsw:space": "cosine"},
-            )
+        _collection = get_client().get_or_create_collection(
+            name=s.chroma_collection_name,
+            embedding_function=_get_embedding_function(),
+            metadata={"hnsw:space": "cosine"},
+        )
     return _collection
 
 

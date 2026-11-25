@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ClinicalIQ: capturing logs and performance metrics locally</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body{font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;color:#1f2933}
+  h1{font-size:1.8rem} h2{margin-top:2.2rem;border-bottom:2px solid #e4e7eb;padding-bottom:.3rem}
+  pre{background:#102a43;color:#e6f0ff;padding:1rem;border-radius:6px;overflow-x:auto;font-size:.85rem}
+  code{background:#eef2f6;padding:.1rem .35rem;border-radius:4px;font-size:.9em}
+  pre code{background:none;padding:0}
+  table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem}
+  th,td{border:1px solid #d9e2ec;padding:.45rem .6rem;text-align:left;vertical-align:top}
+  th{background:#f0f4f8}
+  .note{background:#fff8e1;border-left:4px solid #f0b429;padding:.6rem 1rem;margin:1rem 0}
+  .ok{background:#e3f9e5;border-left:4px solid #27ab83;padding:.6rem 1rem;margin:1rem 0}
+</style>
+</head>
+<body>
+
+<h1>Capturing logs and performance metrics when you run ClinicalIQ locally</h1>
+
+<p>The app does not need CloudWatch or any other service for this. It writes
+<strong>one JSON line per telemetry event to standard output</strong>. If you save that
+output to a file, you can compute every metric from the file. Langfuse is an optional second view
+(traces and cost per agent).</p>
+
+<h2>1. The big picture</h2>
+<table>
+<tr><th>What</th><th>Where it comes from</th><th>How you read it</th></tr>
+<tr><td>Telemetry events (latency, cost, tokens, failures)</td><td><code>app/observability/telemetry.py</code>, logger <code>clinicaliq.telemetry</code>, written to stdout</td><td>Written automatically to <code>backend/logs/telemetry.jsonl</code>. Summarise it (steps 4 and 5)</td></tr>
+<tr><td>Ordinary app logs (errors, retries, warnings)</td><td><code>structlog</code>, also on stdout</td><td>Terminal only. Telemetry lines are the ones containing <code>"schema_version"</code> if you also save the terminal output</td></tr>
+<tr><td>Traces, per-agent cost, quality scores</td><td>Langfuse (only if keys are set in <code>.env</code>)</td><td>Langfuse web UI</td></tr>
+<tr><td>Repeatable measurement against fixed cases</td><td><code>backend/evals</code></td><td><code>python -m evals.runner</code> writes a JSON report</td></tr>
+</table>
+
+<h2>1a. What "one JSON line per event" means</h2>
+<p>Whenever something notable happens while the app handles a request, it prints one line of text to
+the terminal. Each line is a small JSON object, so a script can read it. That line is called an
+<strong>event</strong>. One request to <code>/api/v1/clinical/query</code> prints several of them.
+This example is shortened and reformatted for readability; real lines have more fields and are not
+pretty-printed:</p>
+<pre><code>{"event_type":"execution.started","timestamp":"2026-11-25T03:02:59.651Z","trace_id":"dbd2ba5c-...","task_id":"813cb0ec-..."}
+{"event_type":"routing.selected","node_name":"route_query","attempt_number":0}
+{"event_type":"model_call.completed","node_name":"agent.lab","duration_ms":3304.1,"input_tokens":322,"output_tokens":284,"estimated_cost_usd":0.001792}
+{"event_type":"tool_call.completed","tool_name":"chromadb.search_by_category","duration_ms":6.2}
+{"event_type":"execution.completed","status":"success","duration_ms":10406.5,"estimated_cost_usd":0.006355,"degraded":false}</code></pre>
+<p><strong>Why one line each:</strong> the log file can be read line by line.</p>
+<ul>
+<li><code>grep</code> can pick out the events you want.</li>
+<li><code>jq</code> or Python can read each line as a record.</li>
+<li>You can add up the numbers. For example, the <code>duration_ms</code> of every
+<code>execution.completed</code> line gives you p50 and p95 latency.</li>
+</ul>
+<p><strong>Mixed with other output:</strong> the terminal also shows ordinary log messages, such as
+warnings and errors, between the events. The events are the lines that contain
+<code>"schema_version"</code>. The log file keeps only the events, so you never need to separate them.</p>
+<p><strong>What each line carries:</strong> an <code>event_type</code>, a <code>timestamp</code>, IDs
+that tie it to a request (<code>trace_id</code>, <code>task_id</code>, <code>execution_id</code>), and
+the measurements for that moment (duration, tokens, cost, status). You can follow one request from
+<code>execution.started</code> to <code>execution.completed</code>.</p>
+
+<h2>2. Start the app (the log file is written for you)</h2>
+<p>When the app runs on your machine, every telemetry event is also appended to
+<code>backend/logs/telemetry.jsonl</code>. There is nothing to redirect or copy. The terminal output
+stays as it was.</p>
+<pre><code>cd backend
+source .venv/bin/activate
+uvicorn app.main:app --host 0.0.0.0 --port 12000 --reload</code></pre>
+<ul>
+<li>The file holds <strong>only</strong> telemetry events, one JSON object per line. No filtering is needed.</li>
+<li>It rotates at about 10 MB and keeps 5 old files (<code>telemetry.jsonl.1</code> to <code>.5</code>).</li>
+<li>Change the location with <code>TELEMETRY_LOG_FILE=/some/path.jsonl</code> in <code>.env</code>. Set it to empty to turn the file off.</li>
+<li>On AWS Lambda the file is skipped automatically, because the filesystem is read-only there. Events go to stdout and CloudWatch instead (see section 10).</li>
+<li>Ordinary app logs (warnings, errors) are not in this file. They stay in the terminal. To keep them too, start uvicorn with <code>2&gt;&amp;1 | tee logs/app.log</code>.</li>
+<li>With Docker Compose, the file is inside the container unless <code>backend/logs</code> is mounted as a volume.</li>
+</ul>
+<div class="note">Telemetry is on by default. Set <code>TELEMETRY_ENABLED=false</code> to turn off both stdout and
+the file. A telemetry failure can never break a request.</div>
+
+<h2>3. Send some requests</h2>
+<p>Open <code>http://localhost:12000/docs</code> (FastAPI's built-in page), log in through the auth
+endpoint, and call <code>POST /api/v1/clinical/query</code>. Or use curl with a token you already have:</p>
+<pre><code>curl -s -X POST http://localhost:12000/api/v1/clinical/query \
+  -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"query":"What were the last lab results?","patient_id":"P001"}'</code></pre>
+<p>Each request prints a block of events like <code>execution.started</code>,
+<code>routing.selected</code>, <code>node.attempt.completed</code>, <code>model_call.completed</code>,
+<code>tool_call.completed</code> and <code>execution.completed</code>.</p>
+
+<h2>4. Read the events</h2>
+<pre><code># the file already contains only telemetry events
+cd backend
+
+# with jq: one line per finished request
+jq -c 'select(.event_type=="execution.completed")
+       | {t:.timestamp, status, ms:.duration_ms, usd:.estimated_cost_usd,
+          in:.input_tokens, out:.output_tokens, degraded:.degraded}' logs/telemetry.jsonl
+
+# slowest model calls
+jq -c 'select(.event_type=="model_call.completed")
+       | {agent:.node_name, ms:.duration_ms, usd:.estimated_cost_usd}' logs/telemetry.jsonl \
+  | sort -t: -k3 -n -r | head</code></pre>
+<p>Ordinary log lines such as <code>agent_invocation_failed</code> or <code>retrieval_failed</code> explain
+<em>why</em> something failed. They are in the terminal output, or in <code>logs/app.log</code> if you used
+<code>tee</code>.</p>
+
+<h2>5. Turn the events into metrics</h2>
+<p>Run this at any time, while the app is running or after you stop it:</p>
+<pre><code>cd backend
+python scripts/summarize_telemetry.py                    # reads logs/telemetry.jsonl
+python scripts/summarize_telemetry.py some/other.jsonl   # or any other file</code></pre>
+<p>It prints executions, success rate, degraded runs, timeouts and budget hits, p50/p95 latency, cost
+per run, model-call latency per agent, and tool failures. It uses only the Python standard library.</p>
+<div class="note">I tested it on a synthetic run, not on real traffic. If a real run shows a missing or
+odd number, look at a few lines of the file and adjust the field name in the script.</div>
+
+<h2>6. What each number means</h2>
+<table>
+<tr><th>Metric</th><th>Computed from</th><th>Read it as</th></tr>
+<tr><td>Success rate</td><td><code>execution.completed</code> vs <code>execution.failed</code> (its <code>status</code> says failed, timeout or budget_exceeded)</td><td>Share of requests that finished with an answer</td></tr>
+<tr><td>Latency p50 / p95</td><td><code>duration_ms</code> on <code>execution.completed</code></td><td>Typical and slow-case wall-clock time</td></tr>
+<tr><td>Per-agent latency</td><td><code>duration_ms</code> on <code>model_call.completed</code>, grouped by <code>node_name</code></td><td>Which agent is slowest</td></tr>
+<tr><td>Cost per run</td><td><code>estimated_cost_usd</code></td><td>An <strong>estimate</strong> from a price table in code. Check it against your AWS bill</td></tr>
+<tr><td>Tokens</td><td><code>input_tokens</code>, <code>output_tokens</code></td><td>If <code>usage_known</code> is false the count is missing, not zero</td></tr>
+<tr><td>Degraded runs</td><td><code>degraded</code>, <code>degraded_components</code></td><td>The run finished but a part (retrieval, NER, an agent) failed. Success rate alone hides these</td></tr>
+<tr><td>Budget and timeout hits</td><td><code>budget.exceeded</code>, and <code>execution.failed</code> with <code>status</code> = timeout</td><td>Limits are 60s and $0.10 per request and $5 per day by default (<code>.env</code> overrides them)</td></tr>
+</table>
+<p>The daily budget counter lives in process memory. It resets when you restart the server.</p>
+
+<h2>7. Optional: Langfuse for traces</h2>
+<p>Put your keys in <code>.env</code> and restart. Each request then appears as a trace with per-agent
+cost.</p>
+<pre><code>LANGFUSE_PUBLIC_KEY=pk-lf-...
+LANGFUSE_SECRET_KEY=sk-lf-...
+LANGFUSE_BASE_URL=https://us.cloud.langfuse.com</code></pre>
+<p>With no keys set, Langfuse is skipped and telemetry to stdout still works.</p>
+
+<h2>8. Repeatable benchmarks with the eval runner</h2>
+<p>Live traffic gives uneven samples. For a stable baseline, run the fixed cases several times:</p>
+<pre><code>cd backend
+python -m evals.runner --repeat 3 --out evals/reports/run1.json
+python -m evals.runner --case lab-001 --repeat 5      # one case only</code></pre>
+<p>The report holds pass rate and cost per case. Real model calls are made, so each full run costs a
+few tens of cents. A <code>--max-total-cost</code> cap (default $1.00) stops it early.
+The AWS credentials and <code>AI_PROVIDER=bedrock</code> in <code>.env</code> must be set, as when you ran the full suite.</p>
+
+<h2>9. Quick checklist</h2>
+<div class="ok">
+<ol>
+<li>Start the app. <code>backend/logs/telemetry.jsonl</code> fills itself</li>
+<li>Send several requests (at least 20 before trusting p95)</li>
+<li><code>python scripts/summarize_telemetry.py</code></li>
+<li>For a repeatable baseline, run the eval runner</li>
+</ol>
+</div>
+
+<h2>10. When it runs on AWS</h2>
+<p>The file is not used there. The same events go to stdout, Lambda sends stdout to CloudWatch Logs, and
+the metrics are computed from CloudWatch (metric filters, Logs Insights queries, a dashboard, alarms).
+Those definitions are in <code>docs/TELEMETRY.md</code>. They are written but not deployed or tested.</p>
+
+<p>More detail on the event schema, CloudWatch filters and alarms is in <code>docs/TELEMETRY.md</code>.</p>
+</body>
+</html>

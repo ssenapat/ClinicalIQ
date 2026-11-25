@@ -1,0 +1,39 @@
+backend/logs/
+backend/data/chroma/
+.env.aws
+
+# Secrets / credentials
+.env
+.env.*
+!.env.example
+.git-token.txt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Node
+node_modules/
+frontend/dist/
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+
+# Generated eval output
+backend/evals/reports/
+
+backend/.venv
+frontend/.venv
+backend/,venv/bin
+# Backend virtualenv (folder, subfolders and files)
+backend/.venv/
+
+backend/tests/
+backend/evals/
+backend/evals/cases/

@@ -15,7 +15,14 @@ from app.agents.utils import (
     get_routing_llm, parse_json_response, extract_usage,
     filter_by_relevance, invoke_with_retry,
 )
-from app.observability.langfuse_client import get_langfuse_handler, log_quality_score
+import time
+from app.observability.langfuse_client import (
+    get_langfuse_handler, log_quality_score, log_agent_cost, flush_langfuse,
+    traced_request,
+)
+from app.observability.telemetry import (
+    ExecutionTimeout, emit, execution, mark_degraded, node_attempt, tool_call, traced_node,
+)
 from app.config import get_settings
 
 logger = structlog.get_logger()
@@ -40,7 +47,15 @@ def get_llm() -> BaseChatModel:
             max_tokens=s.ai_max_tokens,
             temperature=s.ai_temperature,
         )
-    raise ValueError(f"Unsupported AI_PROVIDER: {s.ai_provider}. Use 'anthropic' or 'openai'.")
+    elif s.ai_provider == "bedrock":
+        from langchain_aws import ChatBedrockConverse
+        return ChatBedrockConverse(
+            model=s.ai_model,
+            region_name=s.aws_region,
+            max_tokens=s.ai_max_tokens,
+            temperature=s.ai_temperature,
+        )
+    raise ValueError(f"Unsupported AI_PROVIDER: {s.ai_provider}. Use 'anthropic', 'openai' or 'bedrock'.")
 
 
 # ── Node: Query Router (uses cheap routing model) ─────────────────────────────
@@ -58,14 +73,25 @@ Respond with ONLY the category word, nothing else."""),
 ])
 
 
+def _lf_callbacks(state: ClinicalState) -> list:
+    """Langfuse callback handler (if enabled) bound to this request's trace."""
+    handler = get_langfuse_handler(trace_id=state.get("trace_id", ""))
+    return [handler] if handler else []
+
+
+@traced_node("route_query")
 async def route_query_node(state: ClinicalState) -> dict:
     """Uses the lightweight routing model — fast and cheap."""
     llm = get_routing_llm()
     chain = ROUTER_PROMPT | llm
-    result = await invoke_with_retry(chain, {"query": state["query"]}, agent_name="router")
+    result = await invoke_with_retry(
+        chain, {"query": state["query"]}, agent_name="router",
+        callbacks=_lf_callbacks(state),
+    )
     query_type = result.content.strip().lower().strip('"\'')
     if query_type not in {"lab", "radiology", "allergy", "mixed", "general"}:
         query_type = "general"
+    emit("routing.selected", f"route:{state.get('trace_id', '')}", routing_decision=query_type)
     return {"query_type": query_type}
 
 
@@ -80,6 +106,7 @@ CATEGORY_MAP = {
 }
 
 
+@traced_node("retrieve_context")
 async def retrieve_context_node(state: ClinicalState) -> dict:
     query = state["query"]
     query_type = state.get("query_type", "general")
@@ -89,16 +116,35 @@ async def retrieve_context_node(state: ClinicalState) -> dict:
     all_docs: list[dict] = []
 
     for cat in categories:
-        docs = search_by_category(query, category=cat, n_results=3, patient_id=patient_id)
+        try:
+            with tool_call("chromadb.search_by_category", category=cat) as tc:
+                docs = search_by_category(query, category=cat, n_results=3, patient_id=patient_id)
+                tc["result_count"] = len(docs)
+        except Exception as exc:  # bounded recovery: continue with less context
+            logger.error("retrieval_failed", category=cat, error=str(exc)[:200])
+            mark_degraded("retrieval")
+            continue
         all_docs.extend(docs)
 
     if not all_docs and patient_id:
-        all_docs = semantic_search(query, n_results=5, where={"patient_id": {"$eq": patient_id}})
+        try:
+            with tool_call("chromadb.semantic_search", fallback=True) as tc:
+                all_docs = semantic_search(query, n_results=5, where={"patient_id": {"$eq": patient_id}})
+                tc["result_count"] = len(all_docs)
+        except Exception as exc:
+            logger.error("retrieval_failed", category="semantic_fallback", error=str(exc)[:200])
+            mark_degraded("retrieval")
 
     # Always include allergy context for safety
     if query_type != "allergy":
-        safety_docs = search_by_category(query, category="allergy", n_results=2, patient_id=patient_id)
-        all_docs.extend(safety_docs)
+        try:
+            with tool_call("chromadb.search_by_category", category="allergy", purpose="safety") as tc:
+                safety_docs = search_by_category(query, category="allergy", n_results=2, patient_id=patient_id)
+                tc["result_count"] = len(safety_docs)
+            all_docs.extend(safety_docs)
+        except Exception as exc:
+            logger.error("retrieval_failed", category="allergy_safety", error=str(exc)[:200])
+            mark_degraded("retrieval")
 
     # Filter by relevance score threshold
     all_docs = filter_by_relevance(all_docs, threshold=0.30)
@@ -153,6 +199,7 @@ _NER_PROMPT = ChatPromptTemplate.from_messages([
 ])
 
 
+@traced_node("ner_extraction")
 async def ner_extraction_node(state: ClinicalState) -> dict:
     """Extracts domain-specific medical entities from context using the routing model."""
     llm = get_routing_llm()
@@ -165,17 +212,25 @@ async def ner_extraction_node(state: ClinicalState) -> dict:
             chain,
             {"query": state["query"], "context": context_preview or "No context available."},
             agent_name="ner_extraction",
+            callbacks=_lf_callbacks(state),
         )
         entities = parse_json_response(result.content, [])
         if not isinstance(entities, list):
             entities = []
     except Exception:
+        mark_degraded("ner_extraction")
         entities = []
 
     return {"extracted_entities": entities}
 
 
 # ── Node: Parallel Clinical Analysis ─────────────────────────────────────────
+
+@traced_node("run_agents_parallel")
+async def _run_agent(label: str, coro):
+    async with node_attempt(f"agent.{label}"):
+        return await coro
+
 
 async def run_agents_parallel_node(state: ClinicalState) -> dict:
     """
@@ -202,7 +257,11 @@ async def run_agents_parallel_node(state: ClinicalState) -> dict:
     tasks.append(allergy_safety_node(state))
     labels.append("allergy")
 
-    task_objects = [asyncio.create_task(t) for t in tasks]
+    # Each agent gets its own child span; the parent span stays wall-clock so
+    # parallel work is not double-counted.
+    task_objects = [
+        asyncio.create_task(_run_agent(label, t)) for label, t in zip(labels, tasks)
+    ]
     results = await asyncio.gather(*task_objects, return_exceptions=True)
 
     merged: dict = {
@@ -219,6 +278,7 @@ async def run_agents_parallel_node(state: ClinicalState) -> dict:
     for label, result in zip(labels, results):
         if isinstance(result, Exception):
             logger.error("parallel_agent_failed", agent=label, error=str(result))
+            mark_degraded(f"agent.{label}")
             continue
         if label == "lab" and result.get("lab_analysis"):
             merged["lab_analysis"] = result["lab_analysis"]
@@ -265,6 +325,7 @@ Overall Confidence: {overall_confidence:.0%}
 Provide a comprehensive, role-appropriate clinical response."""
 
 
+@traced_node("format_response")
 async def format_response_node(state: ClinicalState) -> dict:
     """Synthesizes agent outputs with confidence gating and cost tracking."""
     s = get_settings()
@@ -312,6 +373,7 @@ async def format_response_node(state: ClinicalState) -> dict:
         response_text = result.content
         usage = extract_usage(result, s.ai_model)
     except Exception as exc:
+        mark_degraded("format_response")
         response_text = f"Response formatting failed: {exc}. Please retry."
         usage = {"model": s.ai_model, "input_tokens": 0, "output_tokens": 0, "total_tokens": 0, "cost_usd": 0.0}
 
@@ -360,9 +422,35 @@ async def run_clinical_query(
     query: str,
     user_role: str,
     patient_id: str | None = None,
+    thread_id: str | None = None,
 ) -> dict:
     """Main entry point: runs the clinical query through the LangGraph pipeline."""
     trace_id = str(uuid.uuid4())
+    try:
+        with traced_request(
+            trace_id, "clinical_query", user_role=user_role,
+            session_id=thread_id, query=query,
+        ) as span:
+            result = await _run_clinical_query(query, user_role, patient_id, thread_id, trace_id)
+            if span is not None:
+                span.update(output={
+                    "query_type": result.get("query_type"),
+                    "overall_confidence": result.get("overall_confidence"),
+                    "requires_human_review": result.get("requires_human_review"),
+                })
+            return result
+    finally:
+        # One flush per request, off the event loop, instead of one per Langfuse call.
+        await flush_langfuse()
+
+
+async def _run_clinical_query(
+    query: str,
+    user_role: str,
+    patient_id: str | None,
+    thread_id: str | None,
+    trace_id: str,
+) -> dict:
 
     initial_state: ClinicalState = {
         "user_role": user_role,
@@ -386,22 +474,64 @@ async def run_clinical_query(
         "agent_costs": {},
     }
 
-    graph = build_graph()
-    final_state = await graph.ainvoke(initial_state)
+    timeout = get_settings().execution_timeout_seconds
+    async with execution(trace_id, thread_id=thread_id) as ex:
+        graph = build_graph()
+        try:
+            final_state = await asyncio.wait_for(graph.ainvoke(initial_state), timeout=timeout)
+        except asyncio.TimeoutError:
+            raise ExecutionTimeout(f"execution exceeded {timeout}s")
 
-    return {
-        "response": final_state["response"],
-        "query_type": final_state["query_type"],
-        "role": final_state["user_role"],
-        "lab_analysis": final_state.get("lab_analysis"),
-        "radiology_analysis": final_state.get("radiology_analysis"),
-        "allergy_analysis": final_state.get("allergy_analysis"),
-        "safety_alerts": final_state.get("safety_alerts", []),
-        "sources_used": final_state.get("sources_used", []),
-        "trace_id": trace_id,
-        "overall_confidence": final_state.get("overall_confidence", 1.0),
-        "requires_human_review": final_state.get("requires_human_review", False),
-        "extracted_entities": final_state.get("extracted_entities", []),
-        "agent_costs": final_state.get("agent_costs", {}),
-        "confidence_scores": final_state.get("confidence_scores", {}),
-    }
+        # Nodes swallow errors and return fallbacks, so a budget stop shows up as a flag.
+        if ex.budget_exceeded is not None:
+            raise ex.budget_exceeded
+
+        ex.attributes.update(
+            query_type=final_state.get("query_type"),
+            requires_human_review=final_state.get("requires_human_review", False),
+            overall_confidence=final_state.get("overall_confidence", 1.0),
+        )
+
+        # Cost attribution to Langfuse lives here (not in the API route) so every
+        # caller of the pipeline gets it.
+        for agent_name, cost in final_state.get("agent_costs", {}).items():
+            log_agent_cost(
+                trace_id=trace_id,
+                agent_name=agent_name,
+                model=cost.get("model", "unknown"),
+                input_tokens=cost.get("input_tokens", 0),
+                output_tokens=cost.get("output_tokens", 0),
+                cost_usd=cost.get("cost_usd", 0.0),
+            )
+        log_quality_score(
+            trace_id=trace_id,
+            score_name="execution_duration_ms",
+            value=round((time.perf_counter() - ex.started) * 1000, 1),
+            comment=f"execution_id={ex.execution_id}",
+        )
+        log_quality_score(
+            trace_id=trace_id,
+            score_name="execution_cost_usd",
+            value=round(ex.cost_usd, 6),
+            comment=f"usage_unknown_calls={ex.usage_unknown_calls}",
+        )
+
+        return {
+            "response": final_state["response"],
+            "query_type": final_state["query_type"],
+            "role": final_state["user_role"],
+            "lab_analysis": final_state.get("lab_analysis"),
+            "radiology_analysis": final_state.get("radiology_analysis"),
+            "allergy_analysis": final_state.get("allergy_analysis"),
+            "safety_alerts": final_state.get("safety_alerts", []),
+            "sources_used": final_state.get("sources_used", []),
+            "trace_id": trace_id,
+            "execution_id": ex.execution_id,
+            "task_id": ex.task_id,
+            "thread_id": ex.thread_id,
+            "overall_confidence": final_state.get("overall_confidence", 1.0),
+            "requires_human_review": final_state.get("requires_human_review", False),
+            "extracted_entities": final_state.get("extracted_entities", []),
+            "agent_costs": final_state.get("agent_costs", {}),
+            "confidence_scores": final_state.get("confidence_scores", {}),
+        }

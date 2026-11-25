@@ -9,8 +9,7 @@
   ---
   Step 1 — Open a terminal and navigate to the project
 
-  cd
-  <project-root>
+  cd clinicaliq
 
   Step 2 — Activate the virtual environment
 

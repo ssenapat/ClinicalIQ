@@ -5,7 +5,8 @@ from app.models.schemas import (
     UserRole, PatientInfo, AgentCost, ExtractedEntity,
 )
 from app.agents.orchestrator import run_clinical_query
-from app.observability.langfuse_client import log_clinical_event, log_agent_cost
+from app.observability.langfuse_client import log_clinical_event
+from app.observability.telemetry import BudgetExceeded, ExecutionTimeout
 from app.auth.dependencies import get_current_user, require_patient_access
 from app.auth.models import TokenData
 from app.auth.users_store import PATIENTS_INFO
@@ -27,6 +28,7 @@ async def clinical_query(
             query=request.query,
             user_role=current_user.role,
             patient_id=request.patient_id,
+            thread_id=request.thread_id,
         )
 
         log_clinical_event(
@@ -43,16 +45,7 @@ async def clinical_query(
             },
         )
 
-        # Log per-agent costs to Langfuse for cost attribution
-        for agent_name, cost_data in result.get("agent_costs", {}).items():
-            log_agent_cost(
-                trace_id=result.get("trace_id", ""),
-                agent_name=agent_name,
-                model=cost_data.get("model", "unknown"),
-                input_tokens=cost_data.get("input_tokens", 0),
-                output_tokens=cost_data.get("output_tokens", 0),
-                cost_usd=cost_data.get("cost_usd", 0.0),
-            )
+        # Per-agent cost logging now happens inside run_clinical_query.
 
         safety_alerts = [SafetyAlert(**a) for a in result.get("safety_alerts", [])]
 
@@ -107,6 +100,12 @@ async def clinical_query(
             extracted_entities=extracted_entities,
             agent_costs=agent_costs,
         )
+    except BudgetExceeded as e:
+        logger.warning("clinical_query_budget_exceeded", scope=e.scope)
+        raise HTTPException(status_code=429, detail=f"Cost budget exceeded ({e.scope}). Try again later.")
+    except ExecutionTimeout:
+        logger.warning("clinical_query_timeout")
+        raise HTTPException(status_code=504, detail="Clinical query timed out. Please retry.")
     except Exception as e:
         logger.error("clinical_query_failed", error=str(e), exc_info=True)
         raise HTTPException(status_code=500, detail=f"Clinical query failed: {str(e)}")

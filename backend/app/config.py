@@ -16,20 +16,30 @@ class Settings(BaseSettings):
     )
 
     # AI Model
-    ai_provider: str = "anthropic"
+    ai_provider: str = "anthropic"  # anthropic | openai | bedrock
     # Full model for deep clinical analysis
     ai_model: str = "claude-haiku-4-5-20251001"
     # Lightweight model for routing and NER — leave empty to reuse ai_model
     ai_routing_model: str = ""
+    # Bedrock uses the standard AWS credential chain (SSO/env/role); region below
+    aws_region: str = "ap-south-1"
     ai_max_tokens: int = 2048
     ai_temperature: float = 0.1
+
+    # Performance telemetry and budgets (see docs/TELEMETRY.md)
+    telemetry_enabled: bool = True
+    # Local file copy of telemetry events (JSON lines). Relative paths resolve under backend/.
+    # Empty string disables it. It is skipped automatically on AWS Lambda (stdout -> CloudWatch).
+    telemetry_log_file: str = "logs/telemetry.jsonl"
+    execution_timeout_seconds: float = 60.0
+    max_cost_per_request_usd: float = 0.10
+    max_cost_per_day_usd: float = 5.0
     anthropic_api_key: str = ""
     openai_api_key: str = ""
 
     # ChromaDB
-    chroma_api_key: str = ""
-    chroma_tenant: str = ""
-    chroma_database: str = "health-care-clinical-data"
+    # Local persistent store. Relative paths resolve under backend/.
+    chroma_persist_dir: str = "data/chroma"
     chroma_collection_name: str = "clinical_documents"
 
     # Langfuse
