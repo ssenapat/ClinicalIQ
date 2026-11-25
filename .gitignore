@@ -37,3 +37,5 @@ backend/.venv/
 backend/tests/
 backend/evals/
 backend/evals/cases/
+
+.git-token.txt
